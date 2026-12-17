@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <title>Projects &amp; Architecture — Alain Rahal | Cryptography, AIOps, Budgeting &amp; Web Migrations</title>
   <meta name="description" content="Open-source cryptography and AIOps toolkits, enterprise switch automation architectures, budgeting &amp; portfolio software engineering, and web migrations by Alain Rahal.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/projects/">
-  <link rel="stylesheet" href="../styles.css" integrity="sha256-F6bcZYwoJsEgAXinqMIKDATJ3EfeEkuPZjVrSCRJEp8=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
   <script type="module" src="../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
@@ -53,7 +54,17 @@
         "author": {
           "@id": "https://alainrahal.github.io/#person"
         },
-        "description": "Zero-dependency educational quantitative library explaining ETF mechanics: TER expense-ratio drag, DCA compounding, volatility, max drawdown, and threshold rebalancing."
+        "description": "Zero-dependency educational quantitative library explaining ETF mechanics: TER expense-ratio drag, Sortino & Calmar ratios, 95% Historical VaR, max drawdown, and threshold rebalancing."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "network-security-audit-engine",
+        "programmingLanguage": "JavaScript",
+        "codeRepository": "https://github.com/AlainRahal/network-security-audit-engine",
+        "author": {
+          "@id": "https://alainrahal.github.io/#person"
+        },
+        "description": "Zero-dependency cybersecurity & network posture audit engine: strict CSP/SRI header scoring, firewall ACL shadow/risk analyzer, Shannon-entropy secret leak scanner, and SHA-256 manifest verifier."
       }
     ]
   }
@@ -89,6 +100,7 @@
           <li><a href="../about/index.html">About</a></li>
           <li><a href="index.html" aria-current="page">Projects</a></li>
           <li><a href="../articles/index.html">Writing</a></li>
+          <li><a href="../vlogs/index.html">Vlogs</a></li>
           <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
@@ -111,30 +123,40 @@
       <div class="container timeline">
         <article id="bitcoin-crypto-verifier" class="timeline-item">
           <span class="tag tag-bitcoin">Open Source · Cryptography &amp; Bitcoin</span>
-          <h2>bitcoin-cryptography-verifier — Hashing, Merkle &amp; secp256k1 Toolkit</h2>
-          <p class="timeline-meta">Stack: Node.js (<code>node:crypto</code>) · Zero Dependencies · ES Modules · Automated Test Suite</p>
+          <h2>bitcoin-cryptography-verifier — Hashing, Bech32m, SPV Merkle &amp; secp256k1 Toolkit</h2>
+          <p class="timeline-meta">Stack: Node.js (<code>node:crypto</code>) · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
           <p>
-            Open-source educational cryptography toolkit implementing single/double SHA-256 (<code>HASH256</code>), <code>HASH160</code> (<code>RIPEMD-160(SHA-256)</code>), <code>Base58Check</code> checksum validation (verified against the Satoshi Genesis address), Bitcoin Core consensus Merkle root calculation (verified against mainnet Block <code>#100,000</code>), and <code>secp256k1</code> ECDSA signing and verification.
+            Zero-dependency protocol cryptography toolkit implementing <code>HASH256</code>, <code>HASH160</code>, constant-time <code>Base58Check</code> (Satoshi Genesis verified), <strong>BIP-173 SegWit v0 (Bech32) &amp; BIP-350 Taproot (Bech32m)</strong> encoders/verifiers, consensus Merkle roots &amp; <strong>SPV inclusion proofs</strong> (verified against Block <code>#100,000</code>), and <code>secp256k1</code> ECDSA signing/verification.
           </p>
           <p><a href="https://github.com/AlainRahal/bitcoin-cryptography-verifier" rel="me noopener noreferrer">View repository on GitHub</a></p>
         </article>
 
+        <article id="network-security-audit" class="timeline-item">
+          <span class="tag">Open Source · Cybersecurity &amp; Web Hardening</span>
+          <h2>network-security-audit-engine — Header Scoring, ACL Conflict &amp; Entropy Leak Scanner</h2>
+          <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
+          <p>
+            Zero-dependency cybersecurity posture engine evaluating strict <code>Content-Security-Policy</code> / HSTS / Referrer-Policy headers (<code>A+</code>–<code>F</code> grading), detecting firewall ACL <code>any/any</code> exposures and rule shadowing, scanning logs/configs for PEM keys and high-entropy tokens via Shannon entropy, and performing timing-safe SHA-256 manifest verification.
+          </p>
+          <p><a href="https://github.com/AlainRahal/network-security-audit-engine" rel="me noopener noreferrer">View repository on GitHub</a></p>
+        </article>
+
         <article id="aiops-rca-toolkit" class="timeline-item">
           <span class="tag">Open Source · AIOps &amp; NetDevOps</span>
-          <h2>aiops-network-rca-toolkit — Switch Log Sanitizer &amp; Cutover Validator</h2>
-          <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · Automated Test Suite</p>
+          <h2>aiops-network-rca-toolkit — Log Sanitizer, Switch Config Linter &amp; Cutover Validator</h2>
+          <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
           <p>
-            Open-source operational toolkit that masks IPv4 addresses, MAC addresses, SNMP community strings, and inline secrets from switch syslogs before LLM analysis, maps L1/L2/L3 syslog symptoms into deterministic JSON Root Cause Analysis (RCA) payloads, and enforces a 10-point switch cutover readiness checklist.
+            Deterministic AIOps reliability engine redacting IPv4/MAC/SNMP/credential tokens before AI ingestion, synthesizing v2.0 JSON RCA payloads with <code>P1</code>–<code>P3</code> priority scoring, auditing Cisco IOS-XE / ArubaOS-CX configs for SSHv2/BPDU Guard/cleartext hardening, and enforcing a 10-point cutover readiness gate.
           </p>
           <p><a href="https://github.com/AlainRahal/aiops-network-rca-toolkit" rel="me noopener noreferrer">View repository on GitHub</a></p>
         </article>
 
         <article id="etf-risk-engine" class="timeline-item">
-          <span class="tag">Open Source · ETFs &amp; Quantitative Math</span>
-          <h2>etf-portfolio-risk-engine — ETF Compounding, Drawdown &amp; Rebalancing Library</h2>
-          <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · Automated Test Suite</p>
+          <span class="tag">Open Source · Quantitative Systems</span>
+          <h2>etf-portfolio-risk-engine — Compounding, Sortino, Calmar, VaR &amp; Rebalancing Library</h2>
+          <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
           <p>
-            Educational quantitative software engine demonstrating how ETFs and multi-asset portfolios behave mathematically: models TER expense-ratio drag, inflation-adjusted purchasing power, annualized volatility, exact peak-to-trough max drawdown, and drift-threshold rebalancing across normalized sleeves.
+            Educational quantitative software engine modeling TER expense-ratio drag, inflation-adjusted purchasing power, annualized volatility, downside semi-deviation, Sortino &amp; Calmar ratios, 95% Historical VaR, exact peak-to-trough max drawdown, and drift-threshold rebalancing.
           </p>
           <p><a href="https://github.com/AlainRahal/etf-portfolio-risk-engine" rel="me noopener noreferrer">View repository on GitHub</a></p>
         </article>
