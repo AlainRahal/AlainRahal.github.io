@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Cryptography, Blockchain &amp; Bitcoin: Hashing, Keys, and Consensus Verification — Alain Rahal</title>
   <meta name="description" content="Educational technical guide by Alain Rahal explaining cryptographic hashing (SHA-256), asymmetric signatures, UTXOs, and how Bitcoin enforces consensus without central control.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/articles/cryptography-blockchain-bitcoin-fundamentals/">
-  <link rel="stylesheet" href="../../styles.css">
-  <script type="module" src="../../nav.js"></script>
+  <link rel="stylesheet" href="../../styles.css" integrity="sha256-F6bcZYwoJsEgAXinqMIKDATJ3EfeEkuPZjVrSCRJEp8=" crossorigin="anonymous">
+  <script type="module" src="../../nav.js" integrity="sha256-wjqd4HcmXbH8a/ydy6erD4BY3ITlLga7RHWg4Xvaasw=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,8 +63,8 @@
           <li><a href="../../about/index.html">About</a></li>
           <li><a href="../../projects/index.html">Projects</a></li>
           <li><a href="../index.html">Writing</a></li>
-          <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
       </nav>
     </div>
@@ -140,6 +142,9 @@
         <li><a href="../../projects/index.html">Projects</a></li>
         <li><a href="../index.html">All Writing</a></li>
       </ul>
+    </div>
+    <div class="container">
+      <p class="legal-note">Educational &amp; engineering reference only — not financial, investment, or legal advice. Static zero-cookie site protected with TLS and SHA-256 Subresource Integrity.</p>
     </div>
   </footer>
 </body>
