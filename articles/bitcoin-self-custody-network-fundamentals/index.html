@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification &amp; Common Mistakes — Alain Rahal</title>
+  <meta name="description" content="Educational guide by Alain Rahal explaining Bitcoin network verification, self-custody security hygiene, and how beginners can avoid costly mistakes.">
+  <meta name="author" content="Alain Rahal">
+  <link rel="canonical" href="https://alainrahal.github.io/articles/bitcoin-self-custody-network-fundamentals/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../nav.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification & Common Mistakes",
+    "description": "An educational breakdown of Bitcoin’s peer-to-peer verification model, self-custody basics, and practical security hygiene.",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "@id": "https://alainrahal.github.io/#person",
+      "name": "Alain Rahal",
+      "url": "https://alainrahal.github.io/about/",
+      "sameAs": [
+        "https://www.linkedin.com/in/alain-rahal-it/",
+        "https://github.com/AlainRahal"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="site-logo-mark" aria-hidden="true">AR</span>
+        <span>Alain Rahal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="../../projects/index.html">Projects</a></li>
+          <li><a href="../index.html">Writing</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <span class="tag tag-bitcoin">Bitcoin Education</span>
+          <h1 id="main-heading" tabindex="-1">Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification &amp; Common Mistakes</h1>
+          <div class="article-meta">
+            <span>By <a href="../../about/index.html">Alain Rahal</a></span>
+            <span>·</span>
+            <time datetime="2026-12-17">December 17, 2026</time>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="section">
+        <div class="container prose">
+          <p>
+            When people first approach Bitcoin or crypto, they often focus only on price charts. From a network engineering perspective, what makes Bitcoin remarkable is much simpler: it is an open, fault-tolerant peer-to-peer protocol where anyone can independently verify rules without trusting a central administrator.
+          </p>
+          <p>
+            <em>Note: This guide is strictly educational—focused on technical understanding and personal security hygiene, not financial advice.</em>
+          </p>
+
+          <h2>1. "Don’t Trust, Verify" Works Like Network Validation</h2>
+          <p>
+            In enterprise networking, you never assume a change worked just because someone said so—you verify routing tables, ARP entries, and packet flow directly. Bitcoin nodes operate on the exact same principle. Every full node independently validates every block and transaction against consensus rules rather than relying on an intermediary’s word.
+          </p>
+
+          <h2>2. Self-Custody Basics: Keys vs. Coins</h2>
+          <p>
+            A wallet does not actually "hold" Bitcoin inside your phone or hardware device. Your Bitcoin lives as entries (UTXOs) verified across the public ledger; your wallet holds the <strong>private keys</strong> (usually represented by a 12- or 24-word recovery phrase) that prove you are authorized to spend them.
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Custodial account (Exchange):</strong> Someone else holds the private keys and gives you a login—similar to a traditional bank account.</li>
+            <li><strong>Self-custody wallet:</strong> You control the recovery phrase directly. Nobody can freeze your keys, but nobody can reset them if you lose your backup.</li>
+          </ul>
+
+          <h2>3. Four Beginner Mistakes to Avoid</h2>
+          <ol class="bullet-list">
+            <li><strong>Taking screenshots or storing seed phrases in cloud notes:</strong> A 12/24-word recovery phrase should stay offline on physical paper or stamped metal—never in email, Google Drive, iCloud, or photos.</li>
+            <li><strong>Skipping small test transactions:</strong> Before transferring a meaningful amount to a new wallet, send a tiny test amount first and verify the receiving address character-by-character on the device screen.</li>
+            <li><strong>Falling for "support" DMs or fake recovery links:</strong> No legitimate wallet maker, developer, or helper will ever ask you to enter your seed phrase into a website.</li>
+            <li><strong>Mixing up networks when withdrawing:</strong> Sending an asset over the wrong network or incompatible chain is one of the fastest ways beginners lose access to funds. Always match asset and network carefully.</li>
+          </ol>
+
+          <div class="callout">
+            <p><strong>Need help understanding the basics?</strong> Follow <a href="../../about/index.html">Alain Rahal</a> for clear, security-first explanations of Bitcoin fundamentals, self-custody concepts, and network reliability.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Brussels, Belgium</p>
+      <ul class="footer-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../projects/index.html">Projects</a></li>
+        <li><a href="../index.html">All Writing</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
