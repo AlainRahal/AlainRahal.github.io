@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>Zero-Trust Multi-Site Network Architecture: 802.1X, Segmentation &amp; OOB Resilience — Alain Rahal</title>
+  <meta name="description" content="Principal network engineering guide by Alain Rahal covering IEEE 802.1X micro-segmentation, management-plane isolation, BPDU/DHCP/DAI protections, and out-of-band resilience.">
+  <meta name="author" content="Alain Rahal">
+  <link rel="canonical" href="https://alainrahal.github.io/articles/zero-trust-network-architecture-8021x-oob/">
+  <link rel="stylesheet" href="../../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <script type="module" src="../../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Zero-Trust Multi-Site Network Architecture: 802.1X, Segmentation & OOB Resilience",
+    "description": "Senior architectural guide to IEEE 802.1X port security, L2 control-plane hardening, VRF segmentation, and out-of-band recovery.",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "@id": "https://alainrahal.github.io/#person",
+      "name": "Alain Rahal",
+      "url": "https://alainrahal.github.io/about/",
+      "sameAs": [
+        "https://www.linkedin.com/in/alain-rahal-it/",
+        "https://github.com/AlainRahal"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="site-logo-mark" aria-hidden="true">AR</span>
+        <span>Alain Rahal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="../../projects/index.html">Projects</a></li>
+          <li><a href="../index.html">Writing</a></li>
+          <li><a href="../../vlogs/index.html">Vlogs</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <span class="tag">Cybersecurity &amp; Networking</span>
+          <h1 id="main-heading" tabindex="-1">Zero-Trust Multi-Site Network Architecture: 802.1X, Segmentation &amp; OOB Resilience</h1>
+          <div class="article-meta">
+            <span>By <a href="../../about/index.html">Alain Rahal</a></span>
+            <span>·</span>
+            <time datetime="2026-12-17">December 17, 2026</time>
+            <span>·</span>
+            <span>7 min read</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="section">
+        <div class="container prose">
+          <p>
+            Perimeter firewalls alone no longer protect distributed networks. Once a single edge port is compromised, flat Layer 2 domains expose internal hosts to lateral discovery, ARP spoofing, and rogue DHCP injection. True network resilience isolates control, management, and data planes by design.
+          </p>
+
+          <h2>1. Layer 2 Edge Hardening Controls</h2>
+          <ul class="bullet-list">
+            <li><strong>IEEE 802.1X &amp; Dynamic VLAN Assignment:</strong> Authenticate physical endpoints before releasing access ports from restricted guest/quarantine profiles.</li>
+            <li><strong>DHCP Snooping &amp; Dynamic ARP Inspection (DAI):</strong> Trust only designated distribution uplinks while validating IP-to-MAC bindings on every access port.</li>
+            <li><strong>BPDU Guard &amp; Root Guard:</strong> Prevent unauthorized switches or misconfigured ports from hijacking Spanning Tree topology elections.</li>
+          </ul>
+
+          <h2>2. Management-Plane &amp; Out-of-Band (OOB) Isolation</h2>
+          <p>
+            Never place switch SSH, SNMPv3, or telemetry interfaces inside user VLANs. Isolate management into a dedicated VRF reachable strictly over bastion hosts and encrypted SSHv2, paired with cellular or serial Out-of-Band (OOB) recovery for fail-safe remote restoration when primary uplinks drop.
+          </p>
+
+          <figure>
+            <figcaption id="zt-net-caption">Baseline switch hardening invariants validated by <code>aiops-network-rca-toolkit</code>:</figcaption>
+            <pre role="region" aria-labelledby="zt-net-caption" tabindex="0"><code class="language-text">service password-encryption
+ip ssh version 2
+no ip http server
+spanning-tree portfast bpduguard default
+line vty 0 4
+  transport input ssh</code></pre>
+          </figure>
+
+          <div class="callout">
+            <p><strong>Automated Verification:</strong> Enforce these controls deterministically before deployment with <a href="../../projects/index.html#aiops-rca-toolkit"><code>aiops-network-rca-toolkit</code></a> and <a href="../../projects/index.html#network-security-audit"><code>network-security-audit-engine</code></a>.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer</p>
+      <ul class="footer-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../projects/index.html">Projects</a></li>
+        <li><a href="../../vlogs/index.html">Vlogs</a></li>
+        <li><a href="../index.html">All Writing</a></li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="legal-note">Educational &amp; independent engineering reference only — strictly non-commercial, non-advisory, and separate from employer engagements. Static zero-cookie site protected with TLS and SHA-256 Subresource Integrity.</p>
+    </div>
+  </footer>
+</body>
+</html>
