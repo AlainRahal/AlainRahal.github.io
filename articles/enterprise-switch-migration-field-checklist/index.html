@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Zero-Surprise Switch Migrations: A Field Engineer’s Cisco &amp; Aruba Cutover Playbook — Alain Rahal</title>
+  <meta name="description" content="Practical Layer 2 and Layer 3 verification steps for enterprise Cisco and Aruba switch migrations by Field Engineer Alain Rahal.">
+  <meta name="author" content="Alain Rahal">
+  <link rel="canonical" href="https://alainrahal.github.io/articles/enterprise-switch-migration-field-checklist/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../nav.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Zero-Surprise Switch Migrations: A Field Engineer’s Cisco & Aruba Cutover Playbook",
+    "description": "A repeatable pre-cutover, Layer 2/Layer 3 validation, and rollback playbook for enterprise Cisco and Aruba switch migrations.",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "@id": "https://alainrahal.github.io/#person",
+      "name": "Alain Rahal",
+      "url": "https://alainrahal.github.io/about/",
+      "sameAs": [
+        "https://www.linkedin.com/in/alain-rahal-it/",
+        "https://github.com/AlainRahal"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="site-logo-mark" aria-hidden="true">AR</span>
+        <span>Alain Rahal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="../../projects/index.html">Projects</a></li>
+          <li><a href="../index.html">Writing</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <span class="tag">Network &amp; Field</span>
+          <h1 id="main-heading" tabindex="-1">Zero-Surprise Switch Migrations: A Field Engineer’s Cisco &amp; Aruba Cutover Playbook</h1>
+          <div class="article-meta">
+            <span>By <a href="../../about/index.html">Alain Rahal</a></span>
+            <span>·</span>
+            <time datetime="2026-12-17">December 17, 2026</time>
+            <span>·</span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="section">
+        <div class="container prose">
+          <p>
+            In multi-site retail and enterprise environments, a switch migration is never just "unplug the old box and rack the new one." Point-of-sale terminals, Wi-Fi Access Points, VoIP phones, and security devices all depend on exact Layer 2 and Layer 3 parity within a tight maintenance window.
+          </p>
+
+          <h2>1. Pre-Staging &amp; Physical Readiness</h2>
+          <ul class="bullet-list">
+            <li><strong>Capture Baseline State:</strong> Export running configs, MAC address tables, CDP/LLDP neighbor tables, Spanning Tree root status, and PoE budget draw before touching a single patch cable.</li>
+            <li><strong>Match Optics &amp; Transceivers:</strong> Confirm SFP/SFP+ compatibility, fiber polarity (LC/SC single-mode vs. multi-mode), and spare DAC/patch availability on site.</li>
+            <li><strong>Label Every Uplink &amp; Critical Port:</strong> Never rely on port order alone—tag uplinks, trunk ports, and Access Point PoE+ ports clearly prior to cutover.</li>
+          </ul>
+
+          <h2>2. Layer 2 Parity: VLANs, STP &amp; EtherChannel</h2>
+          <p>
+            Most post-migration outages happen at Layer 2 because a single mismatched parameter breaks connectivity silently:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>IEEE 802.1Q Trunks:</strong> Verify both <em>native VLAN</em> and <em>allowed VLAN</em> lists match upstream distribution switches—especially when migrating between Cisco and Aruba platforms.</li>
+            <li><strong>Spanning Tree (STP/RSTP):</strong> Confirm priority values and PortFast / BPDU Guard settings on edge ports so a newly connected access switch never accidentally becomes the root bridge.</li>
+            <li><strong>LACP EtherChannel:</strong> Standardize on active LACP across aggregated uplinks and verify load-balancing hash and speed/duplex parity.</li>
+          </ul>
+
+          <h2>3. Cutover Verification &amp; Clean Rollback</h2>
+          <p>
+            After swinging uplinks and access ports, validate end-to-end health in strict order: uplink LACP bundle up → STP root unchanged → DHCP/ARP resolution on each VLAN → Wi-Fi AP controller registration → business application reachability. Keep the previous switch powered and un-wiped until every verification item passes.
+          </p>
+
+          <figure>
+            <figcaption id="cutover-yaml-caption">Pre-approved field verification checklist template (YAML):</figcaption>
+            <pre role="region" aria-labelledby="cutover-yaml-caption" tabindex="0"><code class="language-yaml">cutover_verification:
+  layer_1:
+    - optical_rx_tx_levels_nominal
+    - poe_budget_within_margin_for_aps
+  layer_2:
+    - lacp_port_channel_bundled
+    - native_and_allowed_vlans_verified
+    - stp_root_bridge_expected
+  layer_3_services:
+    - management_ssh_reachable
+    - dhcp_relay_ip_helper_tested
+    - critical_endpoints_online
+  rollback_trigger: "Any critical VLAN unreachable > 10 minutes past window"</code></pre>
+          </figure>
+
+          <div class="callout">
+            <p><strong>About the author:</strong> <a href="../../about/index.html">Alain Rahal</a> leads enterprise Cisco and Aruba switch migrations, Access Point deployments, and L3 troubleshooting across distributed sites in Belgium.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Brussels, Belgium</p>
+      <ul class="footer-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../projects/index.html">Projects</a></li>
+        <li><a href="../index.html">All Writing</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
