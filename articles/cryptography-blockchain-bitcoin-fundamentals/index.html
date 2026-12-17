@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Cryptography, Blockchain &amp; Bitcoin: Hashing, Keys, and Consensus Verification — Alain Rahal</title>
+  <meta name="description" content="Educational technical guide by Alain Rahal explaining cryptographic hashing (SHA-256), asymmetric signatures, UTXOs, and how Bitcoin enforces consensus without central control.">
+  <meta name="author" content="Alain Rahal">
+  <link rel="canonical" href="https://alainrahal.github.io/articles/cryptography-blockchain-bitcoin-fundamentals/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="module" src="../../nav.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cryptography, Blockchain & Bitcoin: Hashing, Keys, and Consensus Verification",
+    "description": "A technical yet approachable explanation of cryptographic primitives, blockchain data integrity, and why Bitcoin's decentralized verification model works.",
+    "datePublished": "2026-12-17",
+    "dateModified": "2026-12-17",
+    "author": {
+      "@type": "Person",
+      "@id": "https://alainrahal.github.io/#person",
+      "name": "Alain Rahal",
+      "url": "https://alainrahal.github.io/about/",
+      "sameAs": [
+        "https://www.linkedin.com/in/alain-rahal-it/",
+        "https://github.com/AlainRahal"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="site-logo-mark" aria-hidden="true">AR</span>
+        <span>Alain Rahal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="../../projects/index.html">Projects</a></li>
+          <li><a href="../index.html">Writing</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <span class="tag tag-bitcoin">Cryptography &amp; Blockchain</span>
+          <h1 id="main-heading" tabindex="-1">Cryptography, Blockchain &amp; Bitcoin: Hashing, Keys, and Consensus Verification</h1>
+          <div class="article-meta">
+            <span>By <a href="../../about/index.html">Alain Rahal</a></span>
+            <span>·</span>
+            <time datetime="2026-12-17">December 17, 2026</time>
+            <span>·</span>
+            <span>6 min read</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="section">
+        <div class="container prose">
+          <p>
+            Strip away market noise and buzzwords, and Bitcoin is fundamentally an applied cryptography and distributed-networking system. Understanding the cryptographic building blocks makes it immediately clear why Bitcoin’s 21-million supply cap and censorship resistance rely on math rather than corporate promises.
+          </p>
+
+          <h2>1. Cryptographic Hashing (SHA-256) &amp; Tamper Evidence</h2>
+          <p>
+            A cryptographic hash function like <strong>SHA-256</strong> takes arbitrary input data and produces a fixed 256-bit fingerprint. Two properties make it foundational for blockchains:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>One-way determinism:</strong> The same input always gives the same digest, yet reversing a digest back to its input is computationally infeasible.</li>
+            <li><strong>Avalanche effect:</strong> Changing a single bit in a block header or transaction list completely alters the hash—linking every block back to its predecessor and making historical tampering instantly detectable by any node.</li>
+          </ul>
+
+          <h2>2. Asymmetric Keys &amp; Digital Signatures (ECDSA / Schnorr)</h2>
+          <p>
+            Instead of passwords stored in a central database, Bitcoin ownership relies on public-key cryptography:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Private key:</strong> A large random secret (typically backed up as a BIP-39 12- or 24-word mnemonic seed) kept completely offline.</li>
+            <li><strong>Public key &amp; Address:</strong> Mathematically derived one-way from your private key, safe to share so others can pay you.</li>
+            <li><strong>Digital signature:</strong> Proves to every node on the network that the holder of the private key authorized spending an unspent transaction output (UTXO)—without ever revealing the private key itself.</li>
+          </ul>
+
+          <h2>3. Proof-of-Work &amp; Why Bitcoin Stands Apart</h2>
+          <p>
+            Many general-purpose blockchains optimize for rapid feature experiments or rely on small validator committees or foundation roadmaps. Bitcoin deliberately prioritizes <strong>protocol stability, verifiable scarcity (21,000,000 BTC), and low hardware requirements for full nodes</strong> so ordinary participants—not just data centers—can independently audit the entire supply and block history.
+          </p>
+
+          <figure>
+            <figcaption id="btc-verify-caption">Conceptual verification checklist inside every Bitcoin full node:</figcaption>
+            <pre role="region" aria-labelledby="btc-verify-caption" tabindex="0"><code class="language-text">1. Syntax &amp; size limits         -> Block &amp; transactions obey consensus rules
+2. Cryptographic signatures     -> Every input signature matches its UTXO locking script
+3. No double-spends             -> Every referenced UTXO exists and is unspent
+4. Issuance ceiling             -> Block reward &lt;= scheduled subsidy + transaction fees
+5. Proof-of-Work &amp; chain link   -> SHA-256(header) &lt; target &amp;&amp; prev_hash matches tip</code></pre>
+          </figure>
+
+          <div class="callout">
+            <p><strong>About the author:</strong> <a href="../../about/index.html">Alain Rahal</a> is a Network, AIOps &amp; Field Engineer and Full-Stack Developer in Brussels who builds financial/BTC telemetry tools and writes educational guides on cryptography and Bitcoin fundamentals.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer · Brussels</p>
+      <ul class="footer-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../projects/index.html">Projects</a></li>
+        <li><a href="../index.html">All Writing</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
