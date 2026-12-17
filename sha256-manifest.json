@@ -10,7 +10,7 @@
   },
   "files": {
     ".well-known/security.txt": "4742cd146bf15cc79be7239040b0fc86c0cc18504262f377ccdd7de3334db27e",
-    "about/index.html": "c607180b2cc265f47d875bbaf2f75d675ff4f8470e449b178ce8ee03f9a1bc7a",
+    "about/index.html": "72dd44f7ad8f0c0c2d8494932b72f024bc9c3cf21eb5dd69af2e4d4c4a1e2a15",
     "articles/aiops-log-synthesis-field-engineering/index.html": "4da0814646ff5d7db4d99e9db12d7c4f79a78ecb222408e0ce07a72719303ad2",
     "articles/aiops-security-threat-modeling-guardrails/index.html": "108d8cc0951a062152f1574a333018679a14cae8cffc0f39e897dd61d09109f8",
     "articles/bitcoin-self-custody-network-fundamentals/index.html": "437840f701904030c5cd6559a4b72889c210ed8bc0dcce8c3fecbcceaf2debd8",
