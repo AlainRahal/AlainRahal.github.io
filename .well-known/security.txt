@@ -1,0 +1,5 @@
+Contact: https://github.com/AlainRahal
+Canonical: https://alainrahal.github.io/.well-known/security.txt
+Preferred-Languages: en, fr
+Policy: https://alainrahal.github.io/sha256-manifest.json
+Expires: 2027-12-31T23:59:59Z
