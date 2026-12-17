@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="../assets/logo-mark.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
   <title>Writing &amp; Future Maps — Alain Rahal | Network, AIOps, Cryptography, ETFs &amp; Bitcoin</title>
   <meta name="description" content="Technical field notes, Future Maps (IT, AI Agents, Networking, Blockchain), AIOps workflows, ETF quantitative math, cryptography, and Bitcoin education by Alain Rahal.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/articles/">
-  <link rel="stylesheet" href="../styles.css" integrity="sha256-F6bcZYwoJsEgAXinqMIKDATJ3EfeEkuPZjVrSCRJEp8=" crossorigin="anonymous">
-  <script type="module" src="../nav.js" integrity="sha256-wjqd4HcmXbH8a/ydy6erD4BY3ITlLga7RHWg4Xvaasw=" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <script type="module" src="../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="site-header">
@@ -43,6 +44,7 @@
           <li><a href="../about/index.html">About</a></li>
           <li><a href="../projects/index.html">Projects</a></li>
           <li><a href="index.html" aria-current="page">Writing</a></li>
+          <li><a href="../vlogs/index.html">Vlogs</a></li>
           <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
@@ -64,6 +66,34 @@
     <section class="section">
       <div class="container">
         <div class="card-grid">
+          <article class="card">
+            <span class="tag tag-bitcoin">Post-Quantum Cryptography · Bitcoin</span>
+            <h2><a class="card-link" href="quantum-threats-and-bitcoin-post-quantum-security/index.html">Quantum Threats to Bitcoin: Shor vs. Grover, Hash Shields, BIP-360 &amp; Post-Quantum Proofs</a></h2>
+            <p>Why SHA-256 maintains a 128-bit quantum margin, how non-reused SegWit outputs shield keys at rest, and how BIP-360 + NIST FIPS 204/205 secure Bitcoin's upgrade path.</p>
+            <footer class="card-footer">Read research <span class="visually-hidden">on quantum threats and Bitcoin security</span></footer>
+          </article>
+
+          <article class="card">
+            <span class="tag">Cybersecurity &amp; Networking</span>
+            <h2><a class="card-link" href="zero-trust-network-architecture-8021x-oob/index.html">Zero-Trust Multi-Site Network Architecture: 802.1X, Segmentation &amp; OOB Resilience</a></h2>
+            <p>IEEE 802.1X port security, DHCP Snooping, Dynamic ARP Inspection, BPDU Guard, VRF management isolation, and out-of-band recovery.</p>
+            <footer class="card-footer">Read architecture <span class="visually-hidden">on zero-trust networking</span></footer>
+          </article>
+
+          <article class="card">
+            <span class="tag">Cybersecurity &amp; Web Architecture</span>
+            <h2><a class="card-link" href="web-application-cryptographic-hardening-sri-csp/index.html">Cryptographic Hardening for Web Systems: Strict CSP, SHA-256 SRI &amp; RFC 9116</a></h2>
+            <p>Zero-cookie, zero-CDN static delivery hardened with script-src 'self' CSP, SHA-256 Subresource Integrity, and manifest attestation.</p>
+            <footer class="card-footer">Read playbook <span class="visually-hidden">on web cryptographic hardening</span></footer>
+          </article>
+
+          <article class="card">
+            <span class="tag">AIOps &amp; AI Security</span>
+            <h2><a class="card-link" href="aiops-security-threat-modeling-guardrails/index.html">Threat Modeling Bounded AI Agents &amp; AIOps Telemetry Pipelines</a></h2>
+            <p>Untrusted telemetry isolation, Shannon-entropy secret filtering, deterministic JSON schemas, and EU AI Act execution gates.</p>
+            <footer class="card-footer">Read threat model <span class="visually-hidden">on bounded AI agents</span></footer>
+          </article>
+
           <article class="card">
             <span class="tag">Journal · Future Maps</span>
             <h2><a class="card-link" href="future-maps-it-ai-blockchain-networking/index.html">Future Maps (2026–2035): IT Infrastructure, Agentic AI, Networking &amp; Blockchain</a></h2>
@@ -119,7 +149,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer · Belgium</p>
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer</p>
       <ul class="footer-links">
         <li><a href="../index.html">Home</a></li>
         <li><a href="../about/index.html">About</a></li>
