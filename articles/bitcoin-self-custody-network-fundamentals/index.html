@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification &amp; Common Mistakes — Alain Rahal</title>
-  <meta name="description" content="Educational guide by Alain Rahal explaining Bitcoin network verification, self-custody security hygiene, and how beginners can avoid costly mistakes.">
+  <title>Deterministic Bitcoin Custody Architecture: Multisig, PSBT &amp; Full-Node Validation — Alain Rahal</title>
+  <meta name="description" content="Senior engineering guide by Alain Rahal covering BIP-32/84 HD key derivation, air-gapped PSBT (BIP-174) signing, m-of-n multisig quorums, UTXO hygiene, and full-node verification.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/articles/bitcoin-self-custody-network-fundamentals/">
   <link rel="stylesheet" href="../../styles.css" integrity="sha256-F6bcZYwoJsEgAXinqMIKDATJ3EfeEkuPZjVrSCRJEp8=" crossorigin="anonymous">
@@ -16,8 +16,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification & Common Mistakes",
-    "description": "An educational breakdown of Bitcoin’s peer-to-peer verification model, self-custody basics, and practical security hygiene.",
+    "headline": "Deterministic Bitcoin Custody Architecture: Multisig, PSBT & Full-Node Validation",
+    "description": "Senior architectural guide on HD key derivation, air-gapped PSBT workflows, m-of-n multisig quorums, and full-node consensus verification.",
     "datePublished": "2026-12-17",
     "dateModified": "2026-12-17",
     "author": {
@@ -74,14 +74,14 @@
     <article>
       <header class="article-header">
         <div class="container">
-          <span class="tag tag-bitcoin">Bitcoin Education</span>
-          <h1 id="main-heading" tabindex="-1">Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification &amp; Common Mistakes</h1>
+          <span class="tag tag-bitcoin">Bitcoin Security Architecture</span>
+          <h1 id="main-heading" tabindex="-1">Deterministic Bitcoin Custody Architecture: Multisig, PSBT &amp; Full-Node Validation</h1>
           <div class="article-meta">
             <span>By <a href="../../about/index.html">Alain Rahal</a></span>
             <span>·</span>
             <time datetime="2026-12-17">December 17, 2026</time>
             <span>·</span>
-            <span>5 min read</span>
+            <span>6 min read</span>
           </div>
         </div>
       </header>
@@ -89,36 +89,38 @@
       <div class="section">
         <div class="container prose">
           <p>
-            When people first approach Bitcoin or crypto, they often focus only on price charts. From a network engineering perspective, what makes Bitcoin remarkable is much simpler: it is an open, fault-tolerant peer-to-peer protocol where anyone can independently verify rules without trusting a central administrator.
-          </p>
-          <p>
-            <em>Note: This guide is strictly educational—focused on technical understanding and personal security hygiene, not financial advice.</em>
+            From an infrastructure and systems-security viewpoint, Bitcoin custody is a key-management and verification problem. Relying on centralized custodians reintroduces single points of failure, counterparty risk, and opaque state. Resilient self-custody removes single points of compromise through deterministic derivation, hardware-isolated signing, quorum redundancy, and independent full-node validation.
           </p>
 
-          <h2>1. "Don’t Trust, Verify" Works Like Network Validation</h2>
+          <h2>1. Output Descriptors, BIP-32/84 &amp; Quorum Design</h2>
           <p>
-            In enterprise networking, you never assume a change worked just because someone said so—you verify routing tables, ARP entries, and packet flow directly. Bitcoin nodes operate on the exact same principle. Every full node independently validates every block and transaction against consensus rules rather than relying on an intermediary’s word.
-          </p>
-
-          <h2>2. Self-Custody Basics: Keys vs. Coins</h2>
-          <p>
-            A wallet does not actually "hold" Bitcoin inside your phone or hardware device. Your Bitcoin lives as entries (UTXOs) verified across the public ledger; your wallet holds the <strong>private keys</strong> (usually represented by a 12- or 24-word recovery phrase) that prove you are authorized to spend them.
+            Modern custody treats wallet recovery as an explicit cryptographic policy rather than a bare seed string:
           </p>
           <ul class="bullet-list">
-            <li><strong>Custodial account (Exchange):</strong> Someone else holds the private keys and gives you a login—similar to a traditional bank account.</li>
-            <li><strong>Self-custody wallet:</strong> You control the recovery phrase directly. Nobody can freeze your keys, but nobody can reset them if you lose your backup.</li>
+            <li><strong>Hierarchical Deterministic (HD) Derivation:</strong> SegWit native scripts (<code>wpkh</code> / BIP-84) and Taproot (<code>tr</code> / BIP-86) derive isolated keypaths deterministically while separating change outputs and account domains.</li>
+            <li><strong><code>m-of-n</code> Multisig Quorums (e.g., 2-of-3):</strong> Eliminates both single-key theft and single-device loss by distributing independent hardware signers and storing full <strong>Output Descriptors</strong> alongside each seed backup so script reconstruction remains deterministic.</li>
           </ul>
 
-          <h2>3. Four Beginner Mistakes to Avoid</h2>
+          <h2>2. Air-Gapped Signing via PSBT (BIP-174)</h2>
+          <p>
+            Separating transaction construction from private-key signing mirrors network control-plane isolation:
+          </p>
           <ol class="bullet-list">
-            <li><strong>Taking screenshots or storing seed phrases in cloud notes:</strong> A 12/24-word recovery phrase should stay offline on physical paper or stamped metal—never in email, Google Drive, iCloud, or photos.</li>
-            <li><strong>Skipping small test transactions:</strong> Before transferring a meaningful amount to a new wallet, send a tiny test amount first and verify the receiving address character-by-character on the device screen.</li>
-            <li><strong>Falling for "support" DMs or fake recovery links:</strong> No legitimate wallet maker, developer, or helper will ever ask you to enter your seed phrase into a website.</li>
-            <li><strong>Mixing up networks when withdrawing:</strong> Sending an asset over the wrong network or incompatible chain is one of the fastest ways beginners lose access to funds. Always match asset and network carefully.</li>
+            <li><strong>Watch-Only Coordinator:</strong> Connected to a private full node (via Electrum/RPC over local LAN or Tor), builds unsigned Partially Signed Bitcoin Transactions (<code>PSBT</code>) using verified UTXO state.</li>
+            <li><strong>Hardware Boundary Verification:</strong> Each independent hardware signer validates destination outputs, change path derivation, and fee rate on its trusted display before returning partial <code>secp256k1</code> signatures.</li>
+            <li><strong>UTXO Hygiene &amp; Node Broadcast:</strong> Avoid unmonitored address reuse and broadcast finalized transactions strictly through your own validating node rather than leaking xpubs to third-party explorers.</li>
           </ol>
 
+          <figure>
+            <figcaption id="psbt-flow-caption">Hardened air-gapped signing pipeline (Control Plane vs. Signing Plane):</figcaption>
+            <pre role="region" aria-labelledby="psbt-flow-caption" tabindex="0"><code class="language-text">[Private Full Node] --(UTXO state)--> [Watch-Only Coordinator]
+        ^                                      | (Unsigned PSBT)
+        | (Finalized Tx)                       v
+[Broadcast to P2P]  &lt;--(2-of-3 Sigs)-- [Isolated Hardware Signers]</code></pre>
+          </figure>
+
           <div class="callout">
-            <p><strong>Need help understanding the basics?</strong> Follow <a href="../../about/index.html">Alain Rahal</a> for clear, security-first explanations of Bitcoin fundamentals, self-custody concepts, and network reliability.</p>
+            <p><strong>Explore the cryptography layer:</strong> Inspect <a href="../../projects/index.html#bitcoin-crypto-verifier"><code>bitcoin-cryptography-verifier</code></a> for reference <code>HASH256</code>, <code>Base58Check</code>, Merkle root, and <code>secp256k1</code> signature verification code.</p>
           </div>
         </div>
       </div>
@@ -127,7 +129,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Belgium</p>
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer · Belgium</p>
       <ul class="footer-links">
         <li><a href="../../index.html">Home</a></li>
         <li><a href="../../about/index.html">About</a></li>
@@ -136,7 +138,7 @@
       </ul>
     </div>
     <div class="container">
-      <p class="legal-note">Educational &amp; engineering reference only — not financial, investment, or legal advice. Static zero-cookie site protected with TLS and SHA-256 Subresource Integrity.</p>
+      <p class="legal-note">Educational &amp; independent engineering reference only — strictly non-commercial, non-advisory, and separate from employer engagements. Static zero-cookie site protected with TLS and SHA-256 Subresource Integrity.</p>
     </div>
   </footer>
 </body>
