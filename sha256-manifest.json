@@ -8,19 +8,20 @@
     "nav.js": "sha256-wjqd4HcmXbH8a/ydy6erD4BY3ITlLga7RHWg4Xvaasw="
   },
   "files": {
-    "about/index.html": "17ca8210340f91922bfc18ebe0f80ea7b34b32a73d3298caab14d4829d038836",
+    "about/index.html": "24e07efdccd0ac8d01dbff7c2435af83b0243b2e5f58dda3b162225da96b8dd3",
     "articles/aiops-log-synthesis-field-engineering/index.html": "415ac0d0c9daf3e11a267b7f45831e80d4df224ad853878de73055971336b3dc",
     "articles/bitcoin-self-custody-network-fundamentals/index.html": "a0bdbc0251e8cd4ff9fb9a4fec86faf080a2718b51f1660e9b793340d0498d06",
     "articles/cryptography-blockchain-bitcoin-fundamentals/index.html": "023570923a55192f49d70d9063b7c6550fc414f72933dfae9fa6a241f152f080",
     "articles/enterprise-switch-migration-field-checklist/index.html": "34406c3ba1980dfd4463e0de092ea3823e230c67de87064a1fa48fc6ff39f20b",
     "articles/future-maps-it-ai-blockchain-networking/index.html": "11466ecc604328f79f5f9869a5e67a29c6da0c9da260da8f6be3bc410bc12183",
     "articles/how-etfs-and-portfolio-math-work/index.html": "3bd6dcfa51f5594f2d28fadb6ae393fab60e3102ec9b1cb505a697d0327e0c4b",
-    "articles/index.html": "6fca8edfd839263c3dfc7fa4fbc703190ce7612c385b5530b742e50c05a31acf",
-    "index.html": "60108eefe3b36dfdf7f90a2aa304161ab3fc2a3ce88352a3fcb1141053916044",
+    "articles/index.html": "217858cf505fb685b240672d24f523be0cd850e2c71119c4c926de18f668a190",
+    "articles/zero-downtime-web-app-and-database-migrations/index.html": "c7481470cd526fb2a312d4f44e75b9203751d8c7d918809cf4e0984e0ad9ab0e",
+    "index.html": "8c6dd3c71f04e5840615ddd75d4a16ad67d975f6960f1723c3101c3389496019",
     "nav.js": "c23a9de077265db1fc6bfc9dcba7ab0f8058dc84e52e06bb4475a0e17bda6acc",
     "projects/index.html": "cdc059b1cd2b12f1d884aa5b2bf3182697d41ed554b5a361c212f285e7a46cd4",
     "robots.txt": "4a0a0214e9d1fb7fc5664507b0b4d6be46c3dd537c57dc22b2bf49d81cfbadb5",
-    "sitemap.xml": "bc1ac66e5d5d4f3a18c7c315a9141cc1a44de12bdcd82938cd41c178f55bedc4",
+    "sitemap.xml": "ef7c297f2de0c37250d8a9b17dfb6e16615114ea737d26b3ca4f2a05c2eef629",
     "styles.css": "17a6dc658c2826c1200178a7a8c20a0c04c9dc47de124b8f66356b482449129f"
   }
 }
