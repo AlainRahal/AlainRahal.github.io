@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Projects &amp; Applications — Alain Rahal | Network Automation, Budgeting, ETFs &amp; Bitcoin</title>
-  <meta name="description" content="Software applications, enterprise network tools, budgeting and ETF/crypto portfolio systems, real-time C# Bitcoin telemetry widgets, and web migrations built by Alain Rahal.">
+  <title>Projects &amp; Architecture — Alain Rahal | Cryptography, AIOps, Budgeting &amp; Web Migrations</title>
+  <meta name="description" content="Open-source cryptography and AIOps toolkits, enterprise switch automation architectures, budgeting &amp; portfolio software engineering, and web migrations by Alain Rahal.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/projects/">
   <link rel="stylesheet" href="../styles.css">
@@ -18,40 +18,30 @@
         "@type": "CollectionPage",
         "@id": "https://alainrahal.github.io/projects/#collection",
         "url": "https://alainrahal.github.io/projects/",
-        "name": "Software & Engineering Projects by Alain Rahal",
+        "name": "Open-Source Software & Engineering Architecture by Alain Rahal",
         "about": {
           "@id": "https://alainrahal.github.io/#person"
         }
       },
       {
-        "@type": "SoftwareApplication",
-        "name": "FamilyWealth — Personal Budgeting, Debt & ETF/Crypto Portfolio Manager",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Windows, Web",
+        "@type": "SoftwareSourceCode",
+        "name": "bitcoin-cryptography-verifier",
+        "programmingLanguage": "JavaScript",
+        "codeRepository": "https://github.com/AlainRahal/bitcoin-cryptography-verifier",
         "author": {
           "@id": "https://alainrahal.github.io/#person"
         },
-        "description": "Full-stack React, TypeScript, Vite, Node.js, and Gemini AI application for household cash flow, debt tracking, monthly ETF contributions, and crypto net worth."
+        "description": "Zero-dependency Node.js Bitcoin cryptography verification toolkit implementing SHA-256, HASH256, HASH160, Base58Check, consensus Merkle roots, and secp256k1 ECDSA signatures."
       },
       {
-        "@type": "SoftwareApplication",
-        "name": "Desktop Pulse Widgets (BTC/USDT & PC Telemetry)",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Windows",
+        "@type": "SoftwareSourceCode",
+        "name": "aiops-network-rca-toolkit",
+        "programmingLanguage": "JavaScript",
+        "codeRepository": "https://github.com/AlainRahal/aiops-network-rca-toolkit",
         "author": {
           "@id": "https://alainrahal.github.io/#person"
         },
-        "description": "Native C# / .NET circular desktop widgets streaming real-time Binance WebSocket BTC/USDT order flow and system/network telemetry."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "ArubaOS-CX Switch Migration Generator & AIOps Audit Workbench",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Windows, Web",
-        "author": {
-          "@id": "https://alainrahal.github.io/#person"
-        },
-        "description": "Automated switch staging and 10-point zero-error configuration verification workbench built with Node.js, Electron, and Google Apps Script."
+        "description": "Zero-dependency AIOps toolkit for sanitizing switch syslogs, synthesizing JSON Root Cause Analysis records, and validating 10-point L2/L3 switch cutovers."
       }
     ]
   }
@@ -97,85 +87,69 @@
   <main>
     <section class="article-header">
       <div class="container">
-        <p class="eyebrow">Built Software, Automation &amp; Migrations</p>
-        <h1 id="main-heading" tabindex="-1">Projects &amp; Applications by Alain Rahal</h1>
+        <p class="eyebrow">Open Source &amp; Engineering Architecture</p>
+        <h1 id="main-heading" tabindex="-1">Projects &amp; Engineering Systems</h1>
         <p class="hero-lead">
-          Production engineering tools, personal budgeting and ETF/crypto portfolio platforms, native C# Bitcoin telemetry widgets, and full-stack web applications designed and shipped from architecture to deployment.
+          Open-source cryptography and AIOps verification repositories alongside architectural experience across enterprise switch automation, budgeting &amp; portfolio software systems, real-time telemetry, and web migrations.
         </p>
       </div>
     </section>
 
     <section class="section">
       <div class="container timeline">
-        <article id="aruba-workbench" class="timeline-item">
-          <span class="tag">Enterprise Network &amp; AIOps</span>
-          <h2>ArubaOS-CX Switch Migration Generator &amp; Verification Workbench</h2>
-          <p class="timeline-meta">Stack: Node.js · Express · Electron Desktop (.exe) · Google Apps Script · C# Launcher · Excel/IP Sheet Parsers</p>
-          <p>
-            Architected an end-to-end switch staging and configuration audit workbench for enterprise retail field rollouts on ArubaOS-CX platforms. Parses site IP sheets and interface port-mapping workbooks, applies standardized L2/L3 templates, and enforces a <strong>10-point zero-error verification audit engine</strong> with immutable audit logs before hardware deployment. *(Proprietary enterprise codebase kept internal.)*
-          </p>
-        </article>
-
-        <article id="familywealth" class="timeline-item">
-          <span class="tag">Budgeting · ETFs · Crypto</span>
-          <h2>FamilyWealth — Personal Budgeting, Cash Flow &amp; Investment Portfolio Platform</h2>
-          <p class="timeline-meta">Stack: React 18 · TypeScript · Vite · Tailwind CSS · Recharts · Node.js / Express · Gemini AI SDK · Service Worker PWA · C# Launcher</p>
-          <p>
-            Designed and built a full-stack budgeting and multi-asset wealth tracker unifying monthly household salaries, categorized outflows, debt payoff tracking, and recurring investments across <strong>MSCI World &amp; S&amp;P 500 ETFs, crypto, real estate, and cash reserves</strong>. Includes interactive 12-month investment matrices, multi-year carry-over, real-time net worth (`Assets - Debts`), automated cloud backup sync, and AI budget guidance.
-          </p>
-        </article>
-
-        <article id="desktop-pulse" class="timeline-item">
-          <span class="tag tag-bitcoin">Bitcoin · C# / .NET</span>
-          <h2>Desktop Pulse Widgets — Real-Time BTC/USDT Order-Flow &amp; PC Telemetry Suite</h2>
-          <p class="timeline-meta">Stack: C# / .NET · Windows Desktop Graphics · Binance WebSocket · Coinbase/Bybit REST Fallback · nvidia-smi</p>
-          <p>
-            Built two hardware-accelerated circular Windows desktop widgets (`DesktopWidgets.exe`): a live <strong>Bitcoin Turning Circle</strong> computing 12-second exponential taker buy/sell order flow, top-12 order-book depth imbalance, 30-minute sparklines, and price alerts alongside a <strong>PC &amp; Network Pulse Circle</strong> monitoring CPU, GPU temperature/VRAM, RAM, network throughput, and `1.1.1.1` ping latency.
-          </p>
-        </article>
-
-        <article id="bitcoin-matrix" class="timeline-item">
-          <span class="tag tag-bitcoin">Bitcoin &amp; Cryptography Education</span>
-          <h2>Bitcoin Education &amp; Multimedia Platform ("The Bitcoin Matrix")</h2>
-          <p class="timeline-meta">Stack: Node.js · Express · Canvas Rendering · FFmpeg Audio/Video Pipeline · Structured Curriculum JSON</p>
-          <p>
-            Created an interactive educational platform and automated content generator teaching Bitcoin’s 21-million fixed monetary policy, cryptographic verification, Proof-of-Work fundamentals, and self-custody security concepts to newcomers in clear, visual formats.
-          </p>
-        </article>
-
-        <article id="invest-sim" class="timeline-item">
-          <span class="tag">Fintech &amp; Modeling</span>
-          <h2>Investment &amp; Compound Savings Simulator</h2>
-          <p class="timeline-meta">Stack: Python · Vanilla JavaScript · HTML5 / CSS3</p>
-          <p>
-            Built an interactive multi-horizon investment and liquid-savings simulator modeling recurring monthly contributions, compound return scenarios across 1- to 15-year horizons, and emergency liquidity buckets.
-          </p>
-        </article>
-
         <article id="bitcoin-crypto-verifier" class="timeline-item">
           <span class="tag tag-bitcoin">Open Source · Cryptography &amp; Bitcoin</span>
-          <h2>bitcoin-cryptography-verifier — Bitcoin Hashing, Merkle &amp; secp256k1 Toolkit</h2>
-          <p class="timeline-meta">Stack: Node.js (`node:crypto`) · Zero Dependencies · ES Modules · Verified Unit Tests</p>
+          <h2>bitcoin-cryptography-verifier — Hashing, Merkle &amp; secp256k1 Toolkit</h2>
+          <p class="timeline-meta">Stack: Node.js (<code>node:crypto</code>) · Zero Dependencies · ES Modules · Automated Test Suite</p>
           <p>
-            Open-source educational cryptography toolkit implementing single/double SHA-256 (`HASH256`), `HASH160` (`RIPEMD-160(SHA-256)`), `Base58Check` checksum validation (verified against the Satoshi Genesis address), Bitcoin Core consensus Merkle root calculation (tested against mainnet Block `#100,000`), and `secp256k1` ECDSA signing/verification.
+            Open-source educational cryptography toolkit implementing single/double SHA-256 (<code>HASH256</code>), <code>HASH160</code> (<code>RIPEMD-160(SHA-256)</code>), <code>Base58Check</code> checksum validation (verified against the Satoshi Genesis address), Bitcoin Core consensus Merkle root calculation (verified against mainnet Block <code>#100,000</code>), and <code>secp256k1</code> ECDSA signing and verification.
           </p>
+          <p><a href="https://github.com/AlainRahal/bitcoin-cryptography-verifier" rel="me noopener">View repository on GitHub</a></p>
         </article>
 
         <article id="aiops-rca-toolkit" class="timeline-item">
           <span class="tag">Open Source · AIOps &amp; NetDevOps</span>
-          <h2>aiops-network-rca-toolkit — Switch Log Sanitizer &amp; L2/L3 Cutover Validator</h2>
+          <h2>aiops-network-rca-toolkit — Switch Log Sanitizer &amp; Cutover Validator</h2>
           <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · Automated Test Suite</p>
           <p>
-            Open-source operational toolkit that masks IPv4 addresses, MAC addresses, SNMP community strings, and inline secrets from switch syslogs before LLM analysis, maps L1/L2/L3 syslog symptoms into deterministic JSON RCA payloads, and enforces a 10-point switch cutover readiness checklist.
+            Open-source operational toolkit that masks IPv4 addresses, MAC addresses, SNMP community strings, and inline secrets from switch syslogs before LLM analysis, maps L1/L2/L3 syslog symptoms into deterministic JSON Root Cause Analysis (RCA) payloads, and enforces a 10-point switch cutover readiness checklist.
+          </p>
+          <p><a href="https://github.com/AlainRahal/aiops-network-rca-toolkit" rel="me noopener">View repository on GitHub</a></p>
+        </article>
+
+        <article id="network-automation" class="timeline-item">
+          <span class="tag">Enterprise Network &amp; AIOps Architecture</span>
+          <h2>Automated Switch Staging &amp; Pre-Deployment Verification Engines</h2>
+          <p class="timeline-meta">Stack: Node.js · Express · Electron Desktop · Google Apps Script · C#</p>
+          <p>
+            Architecture and development of deterministic switch-configuration generators and multi-point zero-error audit pipelines for Cisco and ArubaOS-CX enterprise rollouts—translating structured network planning sheets into repeatable L2/L3 templates with pre-cutover validation gates.
+          </p>
+        </article>
+
+        <article id="financial-systems" class="timeline-item">
+          <span class="tag">Budgeting · Portfolio Analytics · Web Apps</span>
+          <h2>Full-Stack Budgeting, Cash-Flow &amp; Portfolio Analytics Software</h2>
+          <p class="timeline-meta">Stack: React 18 · TypeScript · Vite · Tailwind CSS · Node.js / Express · Gemini AI SDK · Python</p>
+          <p>
+            End-to-end engineering of modular financial web and desktop architectures for household/project budgeting, expense categorization, compound-growth simulation across multi-year horizons, ETF and digital-asset allocation analytics, automated JSON backup workflows, and AI-assisted financial insight generation.
+          </p>
+        </article>
+
+        <article id="telemetry-crypto" class="timeline-item">
+          <span class="tag tag-bitcoin">Real-Time Telemetry · C# / .NET</span>
+          <h2>WebSocket Market Order-Flow &amp; System Latency Monitoring Systems</h2>
+          <p class="timeline-meta">Stack: C# / .NET · WebSockets · Multi-Threaded Telemetry Loops</p>
+          <p>
+            Engineering native Windows desktop telemetry tools streaming live exchange WebSocket trade feeds, computing short-window order-flow and book-depth imbalance, and tracking real-time host CPU/GPU/RAM utilization and ICMP network latency.
           </p>
         </article>
 
         <article id="web-migrations" class="timeline-item">
-          <span class="tag">Web Apps &amp; Migrations</span>
-          <h2>Bilingual Web Storefronts, Automated Catalog Pipelines &amp; Legacy Migrations</h2>
-          <p class="timeline-meta">Stack: Node.js · C# / .NET · PHP · Python · SQL Server / Oracle · Automated Verification Scripts</p>
+          <span class="tag">Web Apps &amp; Legacy Migrations</span>
+          <h2>Full-Stack Web Applications, Catalog Automation &amp; Database Migrations</h2>
+          <p class="timeline-meta">Stack: TypeScript · Node.js · C# / .NET · PHP · Python · SQL Server / Oracle</p>
           <p>
-            Delivered bilingual (EN/FR) web storefront builds (such as <strong>ApexDeals Pro</strong> with automated product/price validation pipelines), full-stack web application restorations, Python business-management web suites, and enterprise SAP/database migration workflows.
+            Delivering bilingual (EN/FR) storefront builds, automated data extraction/cleansing/loading pipelines, legacy application restorations, and production web migrations across modern JavaScript and enterprise relational stacks.
           </p>
         </article>
       </div>
@@ -184,11 +158,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer · Brussels</p>
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer · Belgium</p>
       <ul class="footer-links">
         <li><a href="../index.html">Home</a></li>
         <li><a href="../about/index.html">About</a></li>
         <li><a href="../articles/index.html">Writing</a></li>
+        <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
       </ul>
     </div>
