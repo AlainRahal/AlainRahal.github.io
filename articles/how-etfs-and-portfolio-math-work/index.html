@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Engineering Financial Systems: How ETFs, Expense Ratios &amp; Portfolio Math Work — Alain Rahal</title>
   <meta name="description" content="Educational software and quantitative math guide by Alain Rahal explaining how ETFs, TER fee drag, real purchasing power, max drawdown, and rebalancing algorithms work.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/articles/how-etfs-and-portfolio-math-work/">
   <link rel="stylesheet" href="../../styles.css" integrity="sha256-F6bcZYwoJsEgAXinqMIKDATJ3EfeEkuPZjVrSCRJEp8=" crossorigin="anonymous">
-  <script type="module" src="../../nav.js" integrity="sha256-wjqd4HcmXbH8a/ydy6erD4BY3ITlLga7RHWg4Xvaasw=" crossorigin="anonymous"></script>
+  <script type="module" src="../../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,12 +102,12 @@
 
           <h2>2. Why Small Fee Differences Compound Huge Over Time</h2>
           <p>
-            Every fund charges an annual Total Expense Ratio (TER). Because fees compound against your balance year after year, modeling <strong>net real return</strong> (`grossReturn - TER - inflation`) reveals far more truth than looking at nominal returns alone.
+            Every fund charges an annual Total Expense Ratio (TER). Because fees compound against your balance year after year, modeling <strong>net real return</strong> (<code>grossReturn - TER - inflation</code>) reveals far more truth than looking at nominal returns alone.
           </p>
 
           <h2>3. Measuring Risk Correctly: Volatility &amp; Max Drawdown</h2>
           <ul class="bullet-list">
-            <li><strong>Annualized Volatility:</strong> Standard deviation of periodic returns scaled by `sqrt(periodsPerYear)`.</li>
+            <li><strong>Annualized Volatility:</strong> Standard deviation of periodic returns scaled by <code>sqrt(periodsPerYear)</code>.</li>
             <li><strong>Maximum Drawdown:</strong> The worst percentage drop from a historical peak to a subsequent trough—crucial because a 50% drawdown requires a +100% gain just to break even.</li>
             <li><strong>Threshold Rebalancing:</strong> Recomputing target weights only when an asset sleeve drifts beyond a band (e.g., ±5%) keeps turnover and tax/transaction friction low.</li>
           </ul>
@@ -129,7 +129,7 @@ const deltaValue = totalValue * targetWeight - currentValue;</code></pre>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer · Belgium</p>
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer</p>
       <ul class="footer-links">
         <li><a href="../../index.html">Home</a></li>
         <li><a href="../../about/index.html">About</a></li>
