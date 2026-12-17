@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Alain Rahal — Network, AIOps &amp; Field Engineer | Full-Stack, Budgeting &amp; Bitcoin Developer</title>
   <meta name="description" content="Alain Rahal is a Belgium-based Network, AIOps &amp; Field Engineer and Full-Stack Application Developer specializing in Cisco/Aruba infrastructure, web app migrations, budgeting &amp; portfolio software architectures, cryptography, blockchain, and Bitcoin.">
   <meta name="author" content="Alain Rahal">
@@ -12,8 +14,8 @@
   <meta property="og:title" content="Alain Rahal — Network, AIOps &amp; Field Engineer | Full-Stack &amp; Bitcoin Developer">
   <meta property="og:description" content="Enterprise Cisco/Aruba infrastructure, AIOps automation, full-stack budgeting &amp; portfolio software architectures, web migrations, and cryptography &amp; Bitcoin education.">
   <meta property="og:url" content="https://alainrahal.github.io/">
-  <link rel="stylesheet" href="styles.css">
-  <script type="module" src="nav.js"></script>
+  <link rel="stylesheet" href="styles.css" integrity="sha256-F6bcZYwoJsEgAXinqMIKDATJ3EfeEkuPZjVrSCRJEp8=" crossorigin="anonymous">
+  <script type="module" src="nav.js" integrity="sha256-wjqd4HcmXbH8a/ydy6erD4BY3ITlLga7RHWg4Xvaasw=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -110,8 +112,8 @@
           <li><a href="about/index.html">About</a></li>
           <li><a href="projects/index.html">Projects</a></li>
           <li><a href="articles/index.html">Writing</a></li>
-          <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
       </nav>
     </div>
@@ -132,8 +134,8 @@
           <a class="btn btn-primary" href="projects/index.html">Explore Engineering Portfolio</a>
           <a class="btn" href="about/index.html">Full Profile &amp; Credentials</a>
           <a class="btn" href="articles/index.html">Technical &amp; Bitcoin Guides</a>
-          <a class="btn" href="https://github.com/AlainRahal" rel="me noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
@@ -219,10 +221,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">Architecture · Full-Stack</span>
-            <h3><a class="card-link" href="projects/index.html#financial-systems">Budgeting, Portfolio Analytics &amp; Web Migration Systems</a></h3>
-            <p>Modular React, TypeScript, Node.js, C#/.NET, and Python architectures for cash-flow engines, ETF/multi-asset simulation, telemetry widgets, and web migrations.</p>
-            <footer class="card-footer">View architecture <span class="visually-hidden">of financial and web migration systems</span></footer>
+            <span class="tag">Open Source · ETFs &amp; Quant Math</span>
+            <h3><a class="card-link" href="projects/index.html#etf-risk-engine">etf-portfolio-risk-engine — Compounding, Drawdown &amp; Rebalancing</a></h3>
+            <p>Educational quantitative engine modeling TER fee drag, real purchasing power, volatility, peak-to-trough max drawdown, and drift rebalancing.</p>
+            <footer class="card-footer">View toolkit <span class="visually-hidden">details for etf-portfolio-risk-engine</span></footer>
           </article>
         </div>
       </div>
@@ -231,11 +233,25 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Technical &amp; Bitcoin Writing</h2>
-          <a href="articles/index.html">View all 4 guides</a>
+          <h2>Technical Writing &amp; Future Maps</h2>
+          <a href="articles/index.html">View all 6 guides</a>
         </div>
 
         <div class="card-grid">
+          <article class="card">
+            <span class="tag">Journal · Future Maps</span>
+            <h3><a class="card-link" href="articles/future-maps-it-ai-blockchain-networking/index.html">Future Maps (2026–2035): IT Infrastructure, Agentic AI, Networking &amp; Blockchain</a></h3>
+            <p>How autonomous networking, bounded AI agents, cryptographic provenance, and decentralized Bitcoin settlement converge over the next decade.</p>
+            <footer class="card-footer">Read roadmap <span class="visually-hidden">on Future Maps</span></footer>
+          </article>
+
+          <article class="card">
+            <span class="tag">Fintech &amp; Software</span>
+            <h3><a class="card-link" href="articles/how-etfs-and-portfolio-math-work/index.html">Engineering Financial Systems: How ETFs, Expense Ratios &amp; Portfolio Math Work</a></h3>
+            <p>How Exchange-Traded Funds, TER fee drag, real purchasing power, drawdown risk, and threshold rebalancing work mathematically.</p>
+            <footer class="card-footer">Read guide <span class="visually-hidden">on ETF portfolio math</span></footer>
+          </article>
+
           <article class="card">
             <span class="tag">AIOps &amp; RCA</span>
             <h3><a class="card-link" href="articles/aiops-log-synthesis-field-engineering/index.html">From Unstructured Field Logs to Structured JSON: Practical AIOps for Faster RCA</a></h3>
@@ -244,24 +260,10 @@
           </article>
 
           <article class="card">
-            <span class="tag">Network &amp; Field</span>
-            <h3><a class="card-link" href="articles/enterprise-switch-migration-field-checklist/index.html">Zero-Surprise Switch Migrations: A Field Engineer’s Cisco &amp; Aruba Cutover Playbook</a></h3>
-            <p>A practical pre-cutover, Layer 2/Layer 3 verification, and rollback checklist built from enterprise multi-site migrations.</p>
-            <footer class="card-footer">Read guide <span class="visually-hidden">on switch migrations</span></footer>
-          </article>
-
-          <article class="card">
             <span class="tag tag-bitcoin">Cryptography &amp; Blockchain</span>
             <h3><a class="card-link" href="articles/cryptography-blockchain-bitcoin-fundamentals/index.html">Cryptography, Blockchain &amp; Bitcoin: Hashing, Keys, and Consensus Verification</a></h3>
             <p>How SHA-256, asymmetric signatures, UTXOs, and Proof-of-Work enforce Bitcoin’s 21-million scarcity without central intermediaries.</p>
             <footer class="card-footer">Read guide <span class="visually-hidden">on cryptography and Bitcoin consensus</span></footer>
-          </article>
-
-          <article class="card">
-            <span class="tag tag-bitcoin">Bitcoin Education</span>
-            <h3><a class="card-link" href="articles/bitcoin-self-custody-network-fundamentals/index.html">Bitcoin Through a Network Engineer’s Lens: Self-Custody, Verification &amp; Common Mistakes</a></h3>
-            <p>Why Bitcoin works like a resilient network protocol—and how everyday users can protect their keys and avoid beginner traps.</p>
-            <footer class="card-footer">Read guide <span class="visually-hidden">on Bitcoin self-custody fundamentals</span></footer>
           </article>
         </div>
       </div>
@@ -275,9 +277,12 @@
         <li><a href="about/index.html">About</a></li>
         <li><a href="projects/index.html">Projects</a></li>
         <li><a href="articles/index.html">Writing</a></li>
-        <li><a href="https://github.com/AlainRahal" rel="me noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
       </ul>
+    </div>
+    <div class="container">
+      <p class="legal-note">Educational &amp; engineering reference only — not financial, investment, or legal advice. Static zero-cookie site protected with TLS and SHA-256 Subresource Integrity.</p>
     </div>
   </footer>
 </body>

@@ -50,58 +50,29 @@
 
 @layer theme {
   :root {
-    color-scheme: light dark;
+    color-scheme: dark;
 
-    /* Light palette */
-    --bg-canvas-light: #f8fafc;
-    --bg-surface-light: #ffffff;
-    --bg-subtle-light: #eff6ff;
-    --bg-code-light: #0f172a;
-    --text-primary-light: #0f172a;
-    --text-secondary-light: #334155;
-    --text-muted-light: #475569;
-    --border-subtle-light: #cbd5e1;
-    --border-strong-light: #64748b;
-    --accent-light: #0c4a9e;
-    --accent-hover-light: #08397a;
-    --accent-text-light: #ffffff;
-    --tag-bitcoin-bg-light: #fff7ed;
-    --tag-bitcoin-text-light: #9a3412;
-    --tag-bitcoin-border-light: #fdba74;
+    /* Pro-Developer Obsidian Black & Emerald Green Palette (WCAG AA contrast verified) */
+    --bg-canvas: #050807;
+    --bg-surface: #0b110e;
+    --bg-elevated: #101a15;
+    --bg-subtle: #0e2419;
+    --bg-code: #030504;
 
-    /* Dark palette */
-    --bg-canvas-dark: #090e1a;
-    --bg-surface-dark: #111827;
-    --bg-subtle-dark: #172554;
-    --bg-code-dark: #030712;
-    --text-primary-dark: #f1f5f9;
-    --text-secondary-dark: #cbd5e1;
-    --text-muted-dark: #94a3b8;
-    --border-subtle-dark: #334155;
-    --border-strong-dark: #64748b;
-    --accent-dark: #38bdf8;
-    --accent-hover-dark: #7dd3fc;
-    --accent-text-dark: #082f49;
-    --tag-bitcoin-bg-dark: #431407;
-    --tag-bitcoin-text-dark: #fed7aa;
-    --tag-bitcoin-border-dark: #c2410c;
+    --text-primary: #f0fdf4;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
 
-    /* Semantic defaults (light) with @media fallback and light-dark() enhancement */
-    --bg-canvas: var(--bg-canvas-light);
-    --bg-surface: var(--bg-surface-light);
-    --bg-subtle: var(--bg-subtle-light);
-    --bg-code: var(--bg-code-light);
-    --text-primary: var(--text-primary-light);
-    --text-secondary: var(--text-secondary-light);
-    --text-muted: var(--text-muted-light);
-    --border-subtle: var(--border-subtle-light);
-    --border-strong: var(--border-strong-light);
-    --accent: var(--accent-light);
-    --accent-hover: var(--accent-hover-light);
-    --accent-text: var(--accent-text-light);
-    --tag-bitcoin-bg: var(--tag-bitcoin-bg-light);
-    --tag-bitcoin-text: var(--tag-bitcoin-text-light);
-    --tag-bitcoin-border: var(--tag-bitcoin-border-light);
+    --border-subtle: #1b3125;
+    --border-strong: #2d553e;
+
+    --accent: #34d399;
+    --accent-hover: #6ee7b7;
+    --accent-text: #022c22;
+
+    --tag-bitcoin-bg: #261807;
+    --tag-bitcoin-text: #fdba74;
+    --tag-bitcoin-border: #9a3412;
 
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
@@ -123,50 +94,11 @@
     accent-color: var(--accent);
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-canvas: var(--bg-canvas-dark);
-      --bg-surface: var(--bg-surface-dark);
-      --bg-subtle: var(--bg-subtle-dark);
-      --bg-code: var(--bg-code-dark);
-      --text-primary: var(--text-primary-dark);
-      --text-secondary: var(--text-secondary-dark);
-      --text-muted: var(--text-muted-dark);
-      --border-subtle: var(--border-subtle-dark);
-      --border-strong: var(--border-strong-dark);
-      --accent: var(--accent-dark);
-      --accent-hover: var(--accent-hover-dark);
-      --accent-text: var(--accent-text-dark);
-      --tag-bitcoin-bg: var(--tag-bitcoin-bg-dark);
-      --tag-bitcoin-text: var(--tag-bitcoin-text-dark);
-      --tag-bitcoin-border: var(--tag-bitcoin-border-dark);
-    }
-  }
-
-  @supports (color: light-dark(white, black)) {
-    :root {
-      --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
-      --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
-      --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
-      --bg-code: light-dark(var(--bg-code-light), var(--bg-code-dark));
-      --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
-      --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
-      --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
-      --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
-      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
-      --accent: light-dark(var(--accent-light), var(--accent-dark));
-      --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
-      --accent-text: light-dark(var(--accent-text-light), var(--accent-text-dark));
-      --tag-bitcoin-bg: light-dark(var(--tag-bitcoin-bg-light), var(--tag-bitcoin-bg-dark));
-      --tag-bitcoin-text: light-dark(var(--tag-bitcoin-text-light), var(--tag-bitcoin-text-dark));
-      --tag-bitcoin-border: light-dark(var(--tag-bitcoin-border-light), var(--tag-bitcoin-border-dark));
-    }
-  }
-
   @media (forced-colors: active) {
     :root {
       --bg-canvas: Canvas;
       --bg-surface: Canvas;
+      --bg-elevated: Canvas;
       --bg-subtle: Canvas;
       --bg-code: Canvas;
       --text-primary: CanvasText;
@@ -188,6 +120,7 @@
     line-height: 1.65;
     color: var(--text-primary);
     background-color: var(--bg-canvas);
+    background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08), transparent 48%);
   }
 
   h1,
@@ -233,26 +166,28 @@
   code {
     font-family: var(--font-mono);
     font-size: 0.9em;
-    padding-inline: 0.3em;
+    padding-inline: 0.35em;
     padding-block: 0.1em;
     border-radius: 0.25rem;
+    border: 1px solid var(--border-subtle);
     background-color: var(--bg-subtle);
-    color: var(--text-primary);
+    color: var(--accent-hover);
   }
 
   pre {
     color-scheme: dark;
     background-color: var(--bg-code);
-    color: #e2e8f0;
+    color: #d1fae5;
     padding: var(--space-md);
     border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     overflow-x: auto;
     font-size: 0.875rem;
     line-height: 1.55;
   }
 
   pre code {
+    border: 0;
     background: transparent;
     color: inherit;
     padding: 0;
@@ -282,7 +217,7 @@
     padding-inline: var(--space-sm);
     background-color: var(--accent);
     color: var(--accent-text);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
     border-radius: var(--radius-sm);
   }
@@ -316,7 +251,7 @@
     margin-block-start: var(--space-md);
   }
 
-  /* Responsive Site Navigation (modern-web-guidance navbar pattern) */
+  /* Responsive Site Navigation */
   .site-header {
     border-block-end: 1px solid var(--border-subtle);
     background-color: var(--bg-surface);
@@ -345,7 +280,7 @@
   .site-logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
     min-block-size: 40px;
     font-weight: 700;
     font-size: 1.05rem;
@@ -359,9 +294,11 @@
     inline-size: 2rem;
     block-size: 2rem;
     border-radius: var(--radius-sm);
-    background-color: var(--accent);
-    color: var(--accent-text);
-    font-size: 0.875rem;
+    border: 1px solid var(--accent);
+    background-color: var(--bg-subtle);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
     font-weight: 800;
   }
 
@@ -375,7 +312,7 @@
     padding-inline: 0.85rem;
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-sm);
-    background-color: var(--bg-surface);
+    background-color: var(--bg-elevated);
     color: var(--text-primary);
     font-weight: 600;
     cursor: pointer;
@@ -400,7 +337,7 @@
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     background-color: var(--bg-surface);
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
     overflow: auto;
   }
 
@@ -483,10 +420,11 @@
     padding-inline: 0.75rem;
     padding-block: 0.25rem;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     background-color: var(--bg-subtle);
     color: var(--accent);
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.84rem;
     font-weight: 600;
     margin-block-end: var(--space-sm);
   }
@@ -519,7 +457,7 @@
     padding-inline: 1.15rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
-    background-color: var(--bg-surface);
+    background-color: var(--bg-elevated);
     color: var(--text-primary);
     font-weight: 600;
     text-decoration: none;
@@ -555,7 +493,7 @@
     margin-block-end: var(--space-md);
   }
 
-  /* Grid & Cards (modern-web-guidance card pattern) */
+  /* Grid & Cards */
   .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -576,6 +514,7 @@
 
   .card:has(a.card-link:hover) {
     border-color: var(--accent);
+    background-color: var(--bg-elevated);
   }
 
   .card:has(a.card-link:focus-visible) {
@@ -616,13 +555,14 @@
     display: inline-flex;
     align-items: center;
     justify-self: start;
-    padding-inline: 0.6rem;
+    padding-inline: 0.65rem;
     padding-block: 0.2rem;
     border-radius: var(--radius-pill);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     background-color: var(--bg-subtle);
     color: var(--accent);
-    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
     font-weight: 600;
   }
 
@@ -632,7 +572,7 @@
     border-color: var(--tag-bitcoin-border);
   }
 
-  /* Stats / Metrics Row */
+  /* Metrics Row */
   .metrics-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -649,7 +589,8 @@
 
   .metric-value {
     display: block;
-    font-size: 1.75rem;
+    font-family: var(--font-mono);
+    font-size: 1.65rem;
     font-weight: 800;
     color: var(--accent);
     line-height: 1.2;
@@ -657,12 +598,11 @@
 
   .metric-label {
     display: block;
-    margin-block-start: 0.25rem;
+    margin-block-start: 0.3rem;
     font-size: 0.9rem;
     color: var(--text-secondary);
   }
 
-  /* Lists & Facts Table */
   .timeline {
     display: grid;
     gap: var(--space-md);
@@ -696,9 +636,9 @@
   .pill-list li {
     padding-inline: 0.75rem;
     padding-block: 0.3rem;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     border-radius: var(--radius-pill);
-    background-color: var(--bg-surface);
+    background-color: var(--bg-elevated);
     font-size: 0.875rem;
     color: var(--text-primary);
   }
@@ -721,7 +661,7 @@
 
   .callout {
     padding: var(--space-md);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--border-strong);
     border-inline-start: 4px solid var(--accent);
     border-radius: var(--radius-sm);
     background-color: var(--bg-subtle);
@@ -747,6 +687,12 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-md);
+  }
+
+  .legal-note {
+    margin-block-start: var(--space-sm);
+    font-size: 0.825rem;
+    color: var(--text-muted);
   }
 }
 
