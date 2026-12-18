@@ -72,4 +72,12 @@
     <loc>https://alainrahal.github.io/runbooks/</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
+  <url>
+    <loc>https://alainrahal.github.io/articles/windows-uefi-dism-and-itil-endpoint-recovery/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://alainrahal.github.io/articles/dhcp-dns-ntp-enterprise-core-services-triage/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>
