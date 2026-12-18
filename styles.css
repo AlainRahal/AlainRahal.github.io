@@ -366,12 +366,12 @@
   }
 
   @supports not selector(:popover-open) {
-    .site-menu[popover]:not(.:popover-open) {
+    .site-menu[popover]:not(.\:popover-open) {
       display: none;
     }
   }
 
-  .site-menu[popover]:is(:popover-open, .:popover-open) {
+  .site-menu[popover]:is(:popover-open, .\:popover-open) {
     display: grid;
     gap: 0.25rem;
   }
@@ -796,5 +796,3 @@
     }
   }
 }
-
-
