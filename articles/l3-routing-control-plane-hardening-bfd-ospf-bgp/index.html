@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../../assets/logo-mark.svg" type="image/svg+xml">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <title>L3 Control-Plane Hardening: OSPF/BGP Authentication, BFD Failover &amp; CoPP — Alain Rahal</title>
+  <meta name="description" content="Principal-level Cisco IOS-XE and ArubaOS-CX Layer 3 routing architecture by Alain Rahal covering OSPF/BGP cryptographic authentication, prefix-list filtering, BFD sub-second failover, CoPP, and asymmetric-path elimination.">
+  <meta name="author" content="Alain Rahal">
+  <link rel="canonical" href="https://alainrahal.github.io/articles/l3-routing-control-plane-hardening-bfd-ospf-bgp/">
+  <link rel="stylesheet" href="../../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <script type="module" src="../../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "L3 Control-Plane Hardening: OSPF/BGP Authentication, BFD Failover & CoPP",
+    "description": "Senior network engineering architecture covering OSPF/BGP control-plane authentication, strict route-policy boundaries, BFD sub-second convergence, Control Plane Policing (CoPP), and ECMP symmetry across Cisco and Aruba fabrics.",
+    "datePublished": "2026-12-18",
+    "dateModified": "2026-12-18",
+    "author": {
+      "@type": "Person",
+      "@id": "https://alainrahal.github.io/#person",
+      "name": "Alain Rahal",
+      "url": "https://alainrahal.github.io/about/",
+      "sameAs": [
+        "https://www.linkedin.com/in/alain-rahal-it/",
+        "https://github.com/AlainRahal"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+    <div class="header-inner">
+      <a class="site-logo" href="../../index.html">
+        <span class="site-logo-mark" aria-hidden="true">AR</span>
+        <span>Alain Rahal</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="../../index.html">Home</a></li>
+          <li><a href="../../about/index.html">About</a></li>
+          <li><a href="../../projects/index.html">Projects</a></li>
+          <li><a href="../index.html">Writing</a></li>
+          <li><a href="../../vlogs/index.html">Vlogs</a></li>
+          <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <span class="tag">Network Engineering · L3 Control Plane</span>
+          <h1 id="main-heading" tabindex="-1">L3 Control-Plane Hardening: OSPF/BGP Authentication, BFD Failover &amp; CoPP</h1>
+          <div class="article-meta">
+            <span>By <a href="../../about/index.html">Alain Rahal</a></span>
+            <span>·</span>
+            <time datetime="2026-12-18">December 18, 2026</time>
+            <span>·</span>
+            <span>7 min read</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="section">
+        <div class="container prose">
+          <p>
+            Hardening Layer 2 access edges with IEEE 802.1X, DHCP Snooping, and Dynamic ARP Inspection stops lateral movement at the wiring closet, yet distributed campus and core outages frequently originate one layer higher: inside the Layer 3 routing control plane. Unauthenticated adjacencies, missing prefix boundaries, slow protocol dead timers, and unprotected switch CPUs turn minor link flaps into cascading multi-site brownouts.
+          </p>
+
+          <h2>1. Routing Protocol Authentication &amp; Passive-Interface Discipline</h2>
+          <p>
+            Any routed interface facing user VLANs, unverified transit segments, or third-party links must never accept dynamic routing hellos by default:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Passive-Default Interfaces:</strong> Configure <code>passive-interface default</code> inside OSPF and enable adjacencies explicitly only on authenticated point-to-point core and distribution links (<code>ip ospf network point-to-point</code>) to eliminate DR/BDR election overhead and rogue LSA injection.</li>
+            <li><strong>Keychain HMAC-SHA-256 Authentication:</strong> Replace legacy cleartext or MD5 authentication with rotating keychains (<code>HMAC-SHA-256</code> for OSPFv2/OSPFv3 IPsec AH/ESP and TCP-AO / strong MD5-fallback with TTL Security <code>ttl-security hops</code> for BGP).</li>
+            <li><strong>Explicit Prefix-Lists &amp; Maximum-Prefix Limits:</strong> Enforce inbound and outbound prefix-lists plus <code>maximum-prefix</code> thresholds with warning-only and shutdown watermarks so a misconfigured peer cannot exhaust TCAM FIB capacity.</li>
+          </ul>
+
+          <h2>2. Decoupling Failure Detection With BFD &amp; Graceful Convergence</h2>
+          <p>
+            Relying on default 40-second OSPF dead timers or 180-second BGP hold timers guarantees noticeable application timeouts during silent optical or sub-interface failures where carrier link state stays up:
+          </p>
+          <ul class="bullet-list">
+            <li><strong>Hardware-Offloaded BFD:</strong> Enable Bidirectional Forwarding Detection with calibrated intervals (for example, <code>interval 100 min_rx 100 multiplier 3</code>) bound directly to OSPF and eBGP/iBGP sessions for deterministic sub-second path withdrawal without hammering the route processor.</li>
+            <li><strong>LSA/SPF Throttling &amp; Prefix Prioritization:</strong> Tune exponential SPF and LSA throttle timers so initial failover runs within milliseconds while flapping links are damped rather than triggering continuous CPU spikes.</li>
+            <li><strong>Symmetric ECMP &amp; uRPF Alignment:</strong> Audit Equal-Cost Multi-Path (ECMP) metrics and asymmetric return routes before enabling strict Unicast Reverse Path Forwarding (<code>uRPF</code>); use loose-mode uRPF on multi-homed edges where traffic symmetry is not guaranteed.</li>
+          </ul>
+
+          <h2>3. Control Plane Policing (CoPP) &amp; CPU Queue Protection</h2>
+          <p>
+            High-throughput Cisco IOS-XE and ArubaOS-CX platforms forward data-plane packets in ASIC hardware, but punted control traffic—ARP misses, ICMP unreachables, TTL-expired traceroutes, and routing protocol floods—shares the management CPU. A resilient Control Plane Policing policy classifies traffic into explicit rate-limited hardware queues:
+          </p>
+          <ol class="bullet-list">
+            <li><strong>Tier 1 (Protected Critical Control):</strong> Dedicated guaranteed bandwidth for authenticated OSPF, BGP, BFD, and LACP frames so adjacency keepalives never drop under congestion.</li>
+            <li><strong>Tier 2 (Bounded Telemetry &amp; Management):</strong> Rate-limited SSHv2, SNMPv3, and gNMI/NETCONF streams sourced exclusively from the dedicated management VRF and bastion subnets.</li>
+            <li><strong>Tier 3 (Aggressive Punt Throttling):</strong> Strict policers on unknown IP options, ICMP redirects, and glean/ARP-miss traffic to prevent control-plane CPU starvation.</li>
+          </ol>
+
+          <figure>
+            <figcaption id="l3-hardening-caption">Vendor-neutral Layer 3 control-plane invariants for pre-cutover verification:</figcaption>
+            <pre role="region" aria-labelledby="l3-hardening-caption" tabindex="0"><code class="language-yaml">l3_control_plane_invariants:
+  ospf:
+    passive_default: true
+    link_type: point_to_point
+    auth: hmac_sha256_keychain
+    bfd_bound: true
+  bgp:
+    ebgp_ttl_security: hops_1
+    prefix_filter: explicit_in_out_prefix_list
+    max_prefix_guard: enabled
+  cpu_protection:
+    copp_profile: tiered_critical_telemetry_glean
+    urpf_edge: strict_single_homed_loose_multihomed
+    management_plane: dedicated_vrf_only</code></pre>
+          </figure>
+
+          <h2>4. Deterministic Verification Before Production Cutover</h2>
+          <p>
+            Never treat a Layer 3 change as complete merely because routes appear in the RIB. Validate BFD session state (<code>Up</code> in hardware), symmetric ECMP next-hop counters, CoPP queue drop counters under synthetic load, and out-of-band console reachability inside a structured pre/post-cutover JSON checklist before returning the fabric to production.
+          </p>
+
+          <div class="callout">
+            <p><strong>Automated Policy &amp; Cutover Gates:</strong> Pair deterministic config linting and 10-point cutover verification in <a href="../../projects/index.html#aiops-rca-toolkit"><code>aiops-network-rca-toolkit</code></a> with ACL and posture auditing in <a href="../../projects/index.html#network-security-audit"><code>network-security-audit-engine</code></a>.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Alain Rahal</strong> — Network, AIOps &amp; Field Engineer · Full-Stack &amp; Bitcoin Developer</p>
+      <ul class="footer-links">
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../projects/index.html">Projects</a></li>
+        <li><a href="../../vlogs/index.html">Vlogs</a></li>
+        <li><a href="../index.html">All Writing</a></li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="legal-note">Educational &amp; independent engineering reference only — strictly non-commercial, non-advisory, and separate from employer engagements. Static zero-cookie site protected with TLS and SHA-256 Subresource Integrity.</p>
+    </div>
+  </footer>
+</body>
+</html>
