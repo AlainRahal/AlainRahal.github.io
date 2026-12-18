@@ -13,7 +13,7 @@
     ".well-known/security.txt": "4742cd146bf15cc79be7239040b0fc86c0cc18504262f377ccdd7de3334db27e",
     "about/index.html": "10a4094aafb1987aef751193bc0a3f845da56f110bdac42eea88d600a50a0141",
     "articles/aiops-log-synthesis-field-engineering/index.html": "4b38769fe8a3075ed88a457162c2b212f37c5a51c1d74fcb05bd49c9bca4e621",
-    "articles/aiops-security-threat-modeling-guardrails/index.html": "6577eb35841781da74e87ba7cbe6d8c5cb820f7440ef8eb60d2c07bec267d71",
+    "articles/aiops-security-threat-modeling-guardrails/index.html": "6577eb35841781da574e87ba7cbe6d8c5cb820f7440ef8eb60d2c07bec267d71",
     "articles/bitcoin-self-custody-network-fundamentals/index.html": "5939adfcb310da750af74fcbccbd400c3aeb330ac1fa98e95f112d925d514e6b",
     "articles/cryptography-blockchain-bitcoin-fundamentals/index.html": "ac72d67136cf429b78d96af37dc0d9cee868e8f196e12517171140ef9d760ff9",
     "articles/enterprise-switch-migration-field-checklist/index.html": "db92597f395a7995353f4fa076c3252e70fd105d494f18bf60929ecf3a57b0a3",
@@ -31,11 +31,11 @@
     "filter.js": "ebd8fd9788a55638f56b38006879d82fa8255f9df1185f72cd6b66507c9713e6",
     "index.html": "26e1f19b565c948956149402129213f12b82d49b00fe67d638ccd38002076839",
     "nav.js": "d4c2b74c2d42a0c748bfb92d2906c148aec7e49cd9792d7908b7bbe1b8c11da3",
-    "projects/index.html": "6a4b2a9e715e26f1d53fd56bf0e0b54e374d26604c4ae7bd05aeb2caf2f394e5",
+    "projects/index.html": "5aa20ad41228c4a796cecb72b8ef7ec8241baa54ddd7585c6f75f77cba12ffe8",
     "robots.txt": "4a0a0214e9d1fb7fc5664507b0b4d6be46c3dd537c57dc22b2bf49d81cfbadb5",
     "runbooks/index.html": "e855787ade4a9cd9f57bc4c1e163a01e1fdd3bb887550748f29ca81970474ca8",
     "sitemap.xml": "0a155f35f6e06bf60983c229b7400c6184bad11987080af6374ac7c8f9937978",
     "styles.css": "ef9b49951fe40e4a3de831ce69983af21b014726d4ee3ce6b2ebbddae26d1a2c",
-    "vlogs/index.html": "d56e11f83c260cd7761e2c366195355da80bf8a43c88284bf380723183880b"
+    "vlogs/index.html": "d56e11f83c260cd7761e2c366195355da80bf2f8a43c88284bf380723183880b"
   }
 }
