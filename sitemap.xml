@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://alainrahal.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://alainrahal.github.io/about/</loc>
@@ -14,11 +14,15 @@
   </url>
   <url>
     <loc>https://alainrahal.github.io/vlogs/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://alainrahal.github.io/articles/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://alainrahal.github.io/articles/l3-routing-control-plane-hardening-bfd-ospf-bgp/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://alainrahal.github.io/articles/quantum-threats-and-bitcoin-post-quantum-security/</loc>
