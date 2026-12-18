@@ -1,6 +1,6 @@
 {
   "algorithm": "SHA-256",
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-18",
   "author": "Alain Rahal",
   "site": "https://alainrahal.github.io/",
   "securityPolicy": "Strict First-Party CSP (connect-src none), Zero Cookies, Zero Analytics, No-Referrer",
@@ -18,19 +18,20 @@
     "articles/enterprise-switch-migration-field-checklist/index.html": "e1f301134d041fb2fb10b0a3b41b4f7b3e7ea8d0e90053cd23d07597984c5895",
     "articles/future-maps-it-ai-blockchain-networking/index.html": "5e36b323631b7b509c88d7694b4feacb5d82d086b99e85a6eb812cfc96b64974",
     "articles/how-etfs-and-portfolio-math-work/index.html": "145b8dd579b8b3e1327b02cea9edb6c8d790f66281cd3f14167375e0e873c769",
-    "articles/index.html": "0e9834ec0957c61b5fd30baee9e2db09c49fe05b0a51607faa6f5aa333571b0d",
+    "articles/index.html": "4e7a740a2f52f5fa536aa6845d10632e00b9ca062d92dd6156d43809482ff2e2",
+    "articles/l3-routing-control-plane-hardening-bfd-ospf-bgp/index.html": "b24c8faebd25273279ef1d4c4b3729dbc02b63698ec450cc5f9f7e25ea15c2a0",
     "articles/quantum-threats-and-bitcoin-post-quantum-security/index.html": "540ee155d96a7833fb9370e50337cb9192e8c94b0f15db83232e5508348d2ad9",
     "articles/web-application-cryptographic-hardening-sri-csp/index.html": "5412955af6c3fe2a1640501216f6d89415012f9827f317580c1e9408e425969f",
     "articles/zero-downtime-web-app-and-database-migrations/index.html": "69ce8a1c4035fe25f23c2b91275c1f40670942ccc3237f5251f0a56308cdd3b7",
     "articles/zero-trust-network-architecture-8021x-oob/index.html": "8c751c5a48f372e887551887a088c505813b16589d38a35d9b38ec3822d8f9c5",
     "assets/logo-mark.svg": "0bd4d361a97cb4e843b583125a5b50b2892f07e4a4a5a4384ec1ec60f76a7d49",
     "assets/security-architecture.svg": "934966e4006ceb6d419a3ef33f61e6e54dfac6c9066e55646dae45fecc892a2a",
-    "index.html": "a6d4ede0f1c7c10521fcd3624e30af942fd63f7e54ea23090079599a2a40d542",
+    "index.html": "051a5cb8d498fc8e98cd89d4e48f14a53c9debf33ab0037be8d82e6effdb2a1c",
     "nav.js": "d4c2b74c2d42a0c748bfb92d2906c148aec7e49cd9792d7908b7bbe1b8c11da3",
     "projects/index.html": "a199fb3917ad1e7b7a9cbb9a42a45d31447352698d5deb62c53edba2510fb824",
     "robots.txt": "4a0a0214e9d1fb7fc5664507b0b4d6be46c3dd537c57dc22b2bf49d81cfbadb5",
-    "sitemap.xml": "4df4ca76317938270f4f3937b7f7fdd8c22df73e4e82590e005c6d8b58cc75b2",
+    "sitemap.xml": "9b74e32eaaeabfcb352cfeef93779763955dfa35059a1428c9e619f5a8bc525e",
     "styles.css": "d14aa12d2afbe6c0ad78031835d925eeb1bfe6f7ead559b3b43036574fb97d21",
-    "vlogs/index.html": "f3eea3eb2205ee8c25cb3f845cf6fb2c25db0871e90d547f280979d31197dc6e"
+    "vlogs/index.html": "4d37453061777ad85a002a52850dcc9aab9957f9768338e212598928a866eb6f"
   }
 }
