@@ -70,7 +70,7 @@
           <button class="filter-btn" type="button" data-filter="networking" aria-pressed="false">Network &amp; L2/L3</button>
           <button class="filter-btn" type="button" data-filter="websec" aria-pressed="false">Web, DNS &amp; TLS</button>
           <button class="filter-btn" type="button" data-filter="hardware" aria-pressed="false">Hardware &amp; Storage</button>
-          <span class="filter-status" data-filter-status aria-live="polite">Showing 6 of 6 entries</span>
+          <span class="filter-status" data-filter-status aria-live="polite">Showing 10 of 10 entries</span>
         </div>
 
         <div id="runbook-list" class="timeline">
@@ -167,6 +167,70 @@
               <dd>1. Confirm max unfragmented payload with <code>ping -f -l 1472 &lt;target&gt;</code> stepping down to ~<code>1360</code> bytes. 2. Clamp TCP MSS on the tunnel interface (<code>ip tcp adjust-mss 1360</code> or equivalent) so packets never exceed encapsulated MTU. 3. Allow essential ICMP Type 3 Code 4 messages.</dd>
               <dt>Verification &amp; Change Gate</dt>
               <dd>Full HTTPS and SSH sessions complete immediately across the tunnel without retransmissions or stalled payloads.</dd>
+            </dl>
+          </article>
+
+          <article class="timeline-item" data-domain="windows">
+            <span class="tag">INC-007 · P2 Identity &amp; Time · Kerberos &amp; NLA RDP</span>
+            <h2>Kerberos Clock Skew (<code>KRB_AP_ERR_SKEW</code>) &amp; CredSSP / NLA Remote Login Failures</h2>
+            <p class="timeline-meta">ITIL Practice: Incident &amp; Access Management · Scope: Windows / NTP / Identity</p>
+            <dl class="kb-dl">
+              <dt>Symptom &amp; Error</dt>
+              <dd>Remote Desktop fails with <code>An authentication error has occurred</code> or domain logins reject valid passwords after sleep/CMOS reset.</dd>
+              <dt>Root Cause (Problem Record)</dt>
+              <dd>System clock drifted more than 5 minutes from the Domain Controller / NTP authority, invalidating Kerberos tickets, or CredSSP encryption oracle mismatch.</dd>
+              <dt>KEDB Workaround &amp; Permanent Resolution</dt>
+              <dd>1. Check time offset via <code>w32tm /query /status</code> and resync: <code>w32tm /resync /force</code>. 2. Verify DNS SRV record resolution (<code>nslookup -type=srv _ldap._tcp.dc._msdcs.&lt;domain&gt;</code>). 3. Align Windows CredSSP patch level across client and host.</dd>
+              <dt>Verification &amp; Change Gate</dt>
+              <dd>Clock offset &lt; 1 second, clean Kerberos TGT issuance (<code>klist</code>), and NLA RDP session connects cleanly.</dd>
+            </dl>
+          </article>
+
+          <article class="timeline-item" data-domain="networking">
+            <span class="tag">INC-008 · P1 Subnet Outage · DHCP Exhaustion &amp; Relay</span>
+            <h2>Clients Stuck on <code>169.254.x.x</code> APIPA: DHCP Scope Exhaustion &amp; Relay Drops</h2>
+            <p class="timeline-meta">ITIL Practice: Incident &amp; Capacity Management · Scope: L3 SVI / DHCP Snooping</p>
+            <dl class="kb-dl">
+              <dt>Symptom &amp; Error</dt>
+              <dd>Newly connected laptops or endpoints receive automatic private <code>169.254.x.x</code> addresses with zero gateway connectivity.</dd>
+              <dt>Root Cause (Problem Record)</dt>
+              <dd>DHCP lease pool exhausted due to overly long lease timers, missing <code>ip helper-address</code> on the L3 VLAN SVI, or DHCP Snooping dropping replies on an untrusted uplink.</dd>
+              <dt>KEDB Workaround &amp; Permanent Resolution</dt>
+              <dd>1. Verify VLAN SVI helper configuration and route reachability to the DHCP server. 2. Check DHCP Snooping trust state on trunk uplinks (<code>ip dhcp snooping trust</code>). 3. Audit active scope utilization and tune lease duration cleanly.</dd>
+              <dt>Verification &amp; Change Gate</dt>
+              <dd>New test client completes 4-way DORA handshake within &lt; 2 seconds and receives valid DNS + default gateway.</dd>
+            </dl>
+          </article>
+
+          <article class="timeline-item" data-domain="websec">
+            <span class="tag">INC-009 · P3 Protocol Ops · Full-Node IBD &amp; Disk I/O</span>
+            <h2>Bitcoin Full-Node Initial Block Download Stall, UTXO Cache Thrashing &amp; Peer Drops</h2>
+            <p class="timeline-meta">ITIL Practice: Capacity &amp; Continual Improvement · Scope: Node Verification / Storage</p>
+            <dl class="kb-dl">
+              <dt>Symptom &amp; Error</dt>
+              <dd>Full-node synchronization slows drastically around dense historical blocks while disk queue depth hits 100%.</dd>
+              <dt>Root Cause (Problem Record)</dt>
+              <dd>Default <code>dbcache</code> size forces constant UTXO set flushing to slow storage, or aggressive inbound/unverified peer churn saturates bandwidth.</dd>
+              <dt>KEDB Workaround &amp; Permanent Resolution</dt>
+              <dd>1. Allocate dedicated RAM to UTXO verification cache (<code>dbcache</code> tuned to ~40% of free RAM during IBD, then reset to default). 2. Verify node binary SHA-256 checksums and GPG signatures before launch. 3. Restrict RPC binding strictly to loopback.</dd>
+              <dt>Verification &amp; Change Gate</dt>
+              <dd>Block verification rate stabilizes, tip height matches independent chain explorers, and RPC stays inaccessible externally.</dd>
+            </dl>
+          </article>
+
+          <article class="timeline-item" data-domain="hardware">
+            <span class="tag">INC-010 · P3 Endpoint · USB-C Dock, NIC Offload &amp; Sleep BSOD</span>
+            <h2>Docking Station Drops &amp; <code>DRIVER_POWER_STATE_FAILURE</code> After Modern Standby</h2>
+            <p class="timeline-meta">ITIL Practice: Incident &amp; Problem Management · Scope: Firmware / Power / NIC</p>
+            <dl class="kb-dl">
+              <dt>Symptom &amp; Error</dt>
+              <dd>Ethernet disconnects randomly through USB-C/Thunderbolt docks or system crashes waking from sleep.</dd>
+              <dt>Root Cause (Problem Record)</dt>
+              <dd>Aggressive Energy Efficient Ethernet (EEE) power-saving states or buggy NIC TCP checksum offload drivers failing Modern Standby S0ix resume.</dd>
+              <dt>KEDB Workaround &amp; Permanent Resolution</dt>
+              <dd>1. Run <code>powercfg /energy</code> and <code>powercfg /sleepstudy</code> to pinpoint the offending USB/PCIe driver. 2. Disable <code>Energy Efficient Ethernet</code> and test disabling hardware checksum offload on the dock NIC adapter. 3. Apply verified dock &amp; BIOS firmware updates.</dd>
+              <dt>Verification &amp; Change Gate</dt>
+              <dd>Three consecutive sleep/wake cycles complete without link drop or power-state bugcheck.</dd>
             </dl>
           </article>
         </div>
