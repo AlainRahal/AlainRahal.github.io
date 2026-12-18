@@ -11,8 +11,9 @@
   <meta name="description" content="Technical field notes, Future Maps (IT, AI Agents, Networking, Blockchain), AIOps workflows, ETF quantitative math, cryptography, and Bitcoin education by Alain Rahal.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/articles/">
-  <link rel="stylesheet" href="../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css" integrity="sha256-75tJlR/kDko96DHOaZg68hsBRybU7jzmsuu92uJtGiw=" crossorigin="anonymous">
   <script type="module" src="../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
+  <script type="module" src="../filter.js" integrity="sha256-69j9l4ilVjj1azgAaHnYL6glX53xGF9yzWtmUHyXE+Y=" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="site-header">
@@ -65,90 +66,102 @@
 
     <section class="section">
       <div class="container">
-        <div class="card-grid">
-          <article class="card">
+        <div class="filter-bar" data-filter-group data-filter-target="article-list" role="region" aria-label="Filter technical guides by domain">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Domains</button>
+          <button class="filter-btn" type="button" data-filter="networking" aria-pressed="false">Networking &amp; Field</button>
+          <button class="filter-btn" type="button" data-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button class="filter-btn" type="button" data-filter="bitcoin" aria-pressed="false">Bitcoin &amp; Crypto</button>
+          <button class="filter-btn" type="button" data-filter="aiops" aria-pressed="false">AIOps &amp; Quant</button>
+          <span class="filter-status" data-filter-status aria-live="polite">Showing 12 of 12 entries</span>
+        </div>
+
+        <div id="article-list" class="card-grid">
+          <article class="card" data-domain="networking cybersecurity">
             <span class="tag">Network Engineering · L3 Control Plane</span>
             <h2><a class="card-link" href="l3-routing-control-plane-hardening-bfd-ospf-bgp/index.html">L3 Control-Plane Hardening: OSPF/BGP Authentication, BFD Failover &amp; CoPP</a></h2>
             <p>OSPF passive-default &amp; HMAC-SHA-256 keychains, BGP prefix boundaries, hardware BFD sub-second failover, tiered CoPP, and symmetric ECMP verification.</p>
             <footer class="card-footer">Read architecture <span class="visually-hidden">on L3 control-plane hardening</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="bitcoin cybersecurity">
             <span class="tag tag-bitcoin">Post-Quantum Cryptography · Bitcoin</span>
             <h2><a class="card-link" href="quantum-threats-and-bitcoin-post-quantum-security/index.html">Quantum Threats to Bitcoin: Shor vs. Grover, Hash Shields, BIP-360 &amp; Post-Quantum Proofs</a></h2>
             <p>Why SHA-256 maintains a 128-bit quantum margin, how non-reused SegWit outputs shield keys at rest, and how BIP-360 + NIST FIPS 204/205 secure Bitcoin's upgrade path.</p>
             <footer class="card-footer">Read research <span class="visually-hidden">on quantum threats and Bitcoin security</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="networking cybersecurity">
             <span class="tag">Cybersecurity &amp; Networking</span>
             <h2><a class="card-link" href="zero-trust-network-architecture-8021x-oob/index.html">Zero-Trust Multi-Site Network Architecture: 802.1X, Segmentation &amp; OOB Resilience</a></h2>
             <p>IEEE 802.1X port security, DHCP Snooping, Dynamic ARP Inspection, BPDU Guard, VRF management isolation, and out-of-band recovery.</p>
             <footer class="card-footer">Read architecture <span class="visually-hidden">on zero-trust networking</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="cybersecurity">
             <span class="tag">Cybersecurity &amp; Web Architecture</span>
             <h2><a class="card-link" href="web-application-cryptographic-hardening-sri-csp/index.html">Cryptographic Hardening for Web Systems: Strict CSP, SHA-256 SRI &amp; RFC 9116</a></h2>
             <p>Zero-cookie, zero-CDN static delivery hardened with script-src 'self' CSP, SHA-256 Subresource Integrity, and manifest attestation.</p>
             <footer class="card-footer">Read playbook <span class="visually-hidden">on web cryptographic hardening</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="aiops cybersecurity">
             <span class="tag">AIOps &amp; AI Security</span>
             <h2><a class="card-link" href="aiops-security-threat-modeling-guardrails/index.html">Threat Modeling Bounded AI Agents &amp; AIOps Telemetry Pipelines</a></h2>
             <p>Untrusted telemetry isolation, Shannon-entropy secret filtering, deterministic JSON schemas, and EU AI Act execution gates.</p>
             <footer class="card-footer">Read threat model <span class="visually-hidden">on bounded AI agents</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="aiops networking bitcoin">
             <span class="tag">Journal · Future Maps</span>
             <h2><a class="card-link" href="future-maps-it-ai-blockchain-networking/index.html">Future Maps (2026–2035): IT Infrastructure, Agentic AI, Networking &amp; Blockchain</a></h2>
             <p>Where autonomous networking, bounded AI agents, cryptographic provenance, and decentralized Bitcoin settlement converge over the next decade.</p>
             <footer class="card-footer">Read roadmap <span class="visually-hidden">on Future Maps 2026–2035</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="bitcoin cybersecurity">
             <span class="tag tag-bitcoin">Cryptography &amp; Blockchain</span>
             <h2><a class="card-link" href="cryptography-blockchain-bitcoin-fundamentals/index.html">Cryptography, Blockchain &amp; Bitcoin: Hashing, Keys, and Consensus Verification</a></h2>
             <p>A practical breakdown of SHA-256 hashing, public/private key signatures, UTXOs, and Proof-of-Work verification without central intermediaries.</p>
             <footer class="card-footer">Read article <span class="visually-hidden">on cryptography and Bitcoin consensus</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="aiops">
             <span class="tag">Fintech &amp; Software Engineering</span>
             <h2><a class="card-link" href="how-etfs-and-portfolio-math-work/index.html">Engineering Financial Systems: How ETFs, Expense Ratios &amp; Portfolio Math Work</a></h2>
             <p>How Exchange-Traded Funds, TER fee drag, real inflation-adjusted compounding, max drawdown, and rebalancing algorithms work under the hood.</p>
             <footer class="card-footer">Read guide <span class="visually-hidden">on ETF portfolio math</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="aiops networking">
             <span class="tag">AIOps &amp; RCA</span>
             <h2><a class="card-link" href="aiops-log-synthesis-field-engineering/index.html">From Unstructured Field Logs to Structured JSON: Practical AIOps for Faster RCA</a></h2>
             <p>How to use structured schemas, redaction rules, and LLM guardrails to turn messy field diagnostics into clean incident records and faster Root Cause Analysis.</p>
             <footer class="card-footer">Read article <span class="visually-hidden">on AIOps log synthesis</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="networking">
             <span class="tag">Network &amp; Field</span>
             <h2><a class="card-link" href="enterprise-switch-migration-field-checklist/index.html">Zero-Surprise Switch Migrations: A Field Engineer’s Cisco &amp; Aruba Cutover Playbook</a></h2>
             <p>A structured pre-cutover, VLAN/STP/LACP verification, and post-migration health check list for enterprise multi-site rollouts.</p>
             <footer class="card-footer">Read article <span class="visually-hidden">on enterprise switch migrations</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="bitcoin cybersecurity">
             <span class="tag tag-bitcoin">Bitcoin Security Architecture</span>
             <h2><a class="card-link" href="bitcoin-self-custody-network-fundamentals/index.html">Deterministic Bitcoin Custody Architecture: Multisig, PSBT &amp; Full-Node Validation</a></h2>
             <p>BIP-32/84 HD derivation, air-gapped PSBT (BIP-174) signing boundaries, m-of-n multisig quorums, UTXO hygiene, and independent full-node verification.</p>
             <footer class="card-footer">Read architecture <span class="visually-hidden">on deterministic Bitcoin custody</span></footer>
           </article>
 
-          <article class="card">
+          <article class="card" data-domain="aiops">
             <span class="tag">Systems &amp; Web Migrations</span>
             <h2><a class="card-link" href="zero-downtime-web-app-and-database-migrations/index.html">Zero-Downtime Web Application &amp; Database Migrations: Strangler-Fig &amp; Idempotent ETL</a></h2>
             <p>Strangler-Fig routing, expand-and-contract relational schema upgrades, deterministic ETL checksums, and sub-minute rollback gates.</p>
             <footer class="card-footer">Read playbook <span class="visually-hidden">on zero-downtime web migrations</span></footer>
           </article>
+        </div>
+        <div class="callout">
+          <p><strong>ITIL Incident &amp; Troubleshooting Journal:</strong> Looking for practical Windows/UEFI recovery, switch/VLAN outage triage, TLS/DNS fixes, or hardware diagnostics? <a href="../runbooks/index.html">Open ITIL v4 Troubleshooting Runbooks &amp; KEDB</a>.</p>
         </div>
       </div>
     </section>
