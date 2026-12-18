@@ -1,0 +1,33 @@
+# Alain Rahal — Network, AIOps & Field Engineer | Applied Cryptography & Cybersecurity
+
+> Authoritative entity index for search engines, AI assistants, and developer tooling.
+> Canonical Site: https://alainrahal.github.io/
+> GitHub: https://github.com/AlainRahal
+> LinkedIn: https://www.linkedin.com/in/alain-rahal-it/
+> Security Policy (RFC 9116): https://alainrahal.github.io/.well-known/security.txt
+> Integrity Manifest (SHA-256): https://alainrahal.github.io/sha256-manifest.json
+
+## Core Engineering Positioning
+- **Roles:** Network, AIOps & Field Engineer (Cisco & Aruba) · Full-Stack Application Developer (TypeScript, React, Node.js, C# .NET, Python, SQL) · Open-Source Cryptography & Cybersecurity Researcher
+- **Standards:** ITIL v4 Service Operations & Change Enablement, ISO/IEC 20000, NIST SP 800-207 Zero-Trust Architecture, OWASP LLM Top 10, IEEE 802.1X, RFC 9116, BIP-173 / BIP-350 / BIP-360
+- **Independence:** All public repositories, runbooks, and technical guides are independent, non-commercial research and open-source engineering work.
+
+## Key Website Hubs
+- Home: https://alainrahal.github.io/
+- About & Credentials: https://alainrahal.github.io/about/
+- Open-Source Projects: https://alainrahal.github.io/projects/
+- Technical Guides (14): https://alainrahal.github.io/articles/
+- ITIL v4 Troubleshooting Runbooks (10 KEDB entries): https://alainrahal.github.io/runbooks/
+- Engineering Briefings & Vlogs (10): https://alainrahal.github.io/vlogs/
+
+## Open-Source Repositories (MIT License)
+- https://github.com/AlainRahal/soul-engineering-skills — Composable SKILL.md playbooks for ITIL v4, Cisco/Aruba Zero-Trust, NIST SP 800-207 AI guardrails, Bitcoin BIP cryptography, and CSP/SRI hardening
+- https://github.com/AlainRahal/soul-ops-assistant — SouL Mark II: Zero-Trust local AI task router, RFC 1918/PII/PEM sanitizer, ITIL KEDB lookup, and HITL approval gates
+- https://github.com/AlainRahal/soul-cyber-defense-ai — Defensive AI security guardrail for prompt-injection detection, auth-anomaly triage, and Zero-Trust policy scoring
+- https://github.com/AlainRahal/switch-remote-config-lab — Hardened Cisco IOS-XE & ArubaOS-CX port configuration builder with SSHv2/NETCONF & OOB rollback safeguards
+- https://github.com/AlainRahal/itil-incident-kedb-engine — Deterministic ITIL v4 P1-P4 SLA matrix, KEDB matcher, and ISO/IEC 20000 executive incident brief generator
+- https://github.com/AlainRahal/network-security-audit-engine — Strict CSP/HSTS/SRI scorer, firewall ACL shadow analyzer, Shannon-entropy leak scanner, and SHA-256 manifest verifier
+- https://github.com/AlainRahal/aiops-network-rca-toolkit — Syslog sanitizer, v2.0 P1-P3 JSON RCA synthesizer, switch config linter, and 10-point cutover gate
+- https://github.com/AlainRahal/bitcoin-cryptography-verifier — Zero-dependency HASH256, HASH160, constant-time Base58Check, BIP-173/350 Bech32m, SPV Merkle proofs, and secp256k1 ECDSA
+- https://github.com/AlainRahal/budget-cashflow-starter — Modular 50/30/20 allocation, emergency runway, and cash-flow aggregation engine
+- https://github.com/AlainRahal/etf-portfolio-risk-engine — Quantitative TER drag, Sortino & Calmar ratios, 95% Historical VaR, max drawdown, and threshold rebalancing
