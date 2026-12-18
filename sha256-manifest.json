@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T19:07:00Z",
+  "generatedAt": "2026-12-18T19:22:00Z",
   "algorithm": "SHA-256",
-  "fileCount": 30,
+  "fileCount": 31,
   "files": [
     {
       "path": ".nojekyll",
@@ -10,121 +10,121 @@
       "bytes": 94
     },
     {
-      "path": ".well-known/security.txt",
+      "path": ".well-known\\security.txt",
       "sha256": "4742cd146bf15cc79be7239040b0fc86c0cc18504262f377ccdd7de3334db27e",
       "sri": "sha256-R0LNFGvxXMeb5yOQQLD8hsDMGFBCYvN3zN194zNNsn4=",
       "bytes": 220
     },
     {
-      "path": "about/index.html",
+      "path": "about\\index.html",
       "sha256": "10a4094aafb1987aef751193bc0a3f845da56f110bdac42eea88d600a50a0141",
       "sri": "sha256-EKQJSq+xmHrvdRGTvAo/hF2lbxEL2sQu6ojWAKUKAUE=",
       "bytes": 14251
     },
     {
-      "path": "articles/aiops-log-synthesis-field-engineering/index.html",
+      "path": "articles\\aiops-log-synthesis-field-engineering\\index.html",
       "sha256": "4b38769fe8a3075ed88a457162c2b212f37c5a51c1d74fcb05bd49c9bca4e621",
       "sri": "sha256-Szh2n+ijB17YikVxYsKyEvN8WlHB10/LBb1Jybyk5iE=",
       "bytes": 8752
     },
     {
-      "path": "articles/aiops-security-threat-modeling-guardrails/index.html",
+      "path": "articles\\aiops-security-threat-modeling-guardrails\\index.html",
       "sha256": "6577eb35841781da574e87ba7cbe6d8c5cb820f7440ef8eb60d2c07bec267d71",
       "sri": "sha256-ZXfrNYQXgdpXToe6fL5tjFy4IPdEDvjrYNLAe+wmfXE=",
       "bytes": 7361
     },
     {
-      "path": "articles/bitcoin-self-custody-network-fundamentals/index.html",
+      "path": "articles\\bitcoin-self-custody-network-fundamentals\\index.html",
       "sha256": "5939adfcb310da750af74fcbccbd400c3aeb330ac1fa98e95f112d925d514e6b",
       "sri": "sha256-WTmt/LMQ2nUK90/LzL1ADDrrMwrB+pjpXxEtkl1RTms=",
       "bytes": 8361
     },
     {
-      "path": "articles/cryptography-blockchain-bitcoin-fundamentals/index.html",
+      "path": "articles\\cryptography-blockchain-bitcoin-fundamentals\\index.html",
       "sha256": "ac72d67136cf429b78d96af37dc0d9cee868e8f196e12517171140ef9d760ff9",
       "sri": "sha256-rHLWcTbPQpt42WrzfcDZzuho6PGW4SUXFxFA7512D/k=",
       "bytes": 8709
     },
     {
-      "path": "articles/dhcp-dns-ntp-enterprise-core-services-triage/index.html",
+      "path": "articles\\dhcp-dns-ntp-enterprise-core-services-triage\\index.html",
       "sha256": "eebc125a0c929dd988c207d76b1d131b295bdf9ca43a0da381a2e24dd5303a08",
       "sri": "sha256-7rwSWgySndmIwgfXax0TGylb35ykOg2jgaLiTdUwOgg=",
       "bytes": 6556
     },
     {
-      "path": "articles/enterprise-switch-migration-field-checklist/index.html",
+      "path": "articles\\enterprise-switch-migration-field-checklist\\index.html",
       "sha256": "db92597f395a7995353f4fa076c3252e70fd105d494f18bf60929ecf3a57b0a3",
       "sri": "sha256-25JZfzlaeZU1P0+gdsMlLnD9EF1JTxi/YJKezzpXsKM=",
       "bytes": 8434
     },
     {
-      "path": "articles/future-maps-it-ai-blockchain-networking/index.html",
+      "path": "articles\\future-maps-it-ai-blockchain-networking\\index.html",
       "sha256": "f6963cf74d07a7d2430a8cc1ea3fc44ddce9b0f2b35f588e2516626388cd1364",
       "sri": "sha256-9pY8900Hp9JDCozB6j/ETdzpsPKzX1iOJRZiY4jNE2Q=",
       "bytes": 9029
     },
     {
-      "path": "articles/how-etfs-and-portfolio-math-work/index.html",
+      "path": "articles\\how-etfs-and-portfolio-math-work\\index.html",
       "sha256": "42f96dc685a3d5399b0a84515662f91562a467493c0c66ceaa3f4093ceeafdcb",
       "sri": "sha256-QvltxoWj1TmbCoRRVmL5FWKkZ0k8DGbOqj9Ak87q/cs=",
       "bytes": 7741
     },
     {
-      "path": "articles/index.html",
+      "path": "articles\\index.html",
       "sha256": "8432bdff1ac1e8baf745891a1266fcc97188005eff1e94b436eaacd2784cc1ec",
       "sri": "sha256-hDK9/xrB6Lr3RYkaEmb8yXGIAF7/HpS0Nuqs0nhMwew=",
       "bytes": 14841
     },
     {
-      "path": "articles/l3-routing-control-plane-hardening-bfd-ospf-bgp/index.html",
+      "path": "articles\\l3-routing-control-plane-hardening-bfd-ospf-bgp\\index.html",
       "sha256": "e8c83b2ed18448cca95f63c416266fb9f9252f899c54b4da3611bdcf8d05b6db",
       "sri": "sha256-6Mg7LtGESMypX2PEFiZvufklL4mcVLTaNhG9z40Ftts=",
       "bytes": 11069
     },
     {
-      "path": "articles/quantum-threats-and-bitcoin-post-quantum-security/index.html",
+      "path": "articles\\quantum-threats-and-bitcoin-post-quantum-security\\index.html",
       "sha256": "ed212bbfdce32ff64a6734e180ca9859981accdaff62831bb3b5973e54f991ec",
       "sri": "sha256-7SErv9zjL/ZKZzThgMqYWZgazNr/YoMbs7WXPlT5kew=",
       "bytes": 10397
     },
     {
-      "path": "articles/web-application-cryptographic-hardening-sri-csp/index.html",
+      "path": "articles\\web-application-cryptographic-hardening-sri-csp\\index.html",
       "sha256": "712f45a42996bfbf377964ef8c5ba1f8222cdec2c58e7f1f8ad6820d8c58c176",
       "sri": "sha256-cS9FpCmWv783eWTvjFuh+CIs3sLFjn8fitaCDYxYwXY=",
       "bytes": 7391
     },
     {
-      "path": "articles/windows-uefi-dism-and-itil-endpoint-recovery/index.html",
+      "path": "articles\\windows-uefi-dism-and-itil-endpoint-recovery\\index.html",
       "sha256": "c202cf68a19c5f3991ce531718ea1fb55e4c4d80edef2814618d0ad508c5d4de",
       "sri": "sha256-wgLPaKGcXzmRzlMXGOoftV5MTYDt7ygUYY0K1QjF1N4=",
       "bytes": 6633
     },
     {
-      "path": "articles/zero-downtime-web-app-and-database-migrations/index.html",
+      "path": "articles\\zero-downtime-web-app-and-database-migrations\\index.html",
       "sha256": "71f8a554987b1dec8908f0bb213906baa4fc02e6e876fe38ce307e885da3a8c6",
       "sri": "sha256-cfilVJh7HeyJCPC7ITkGuqT8Aubodv44zjB+iF2jqMY=",
       "bytes": 7694
     },
     {
-      "path": "articles/zero-trust-network-architecture-8021x-oob/index.html",
+      "path": "articles\\zero-trust-network-architecture-8021x-oob\\index.html",
       "sha256": "06e9a1414ddb49bd87ff740842f131b2fdb22a732fa1f35dba12fbc7cd2e5fb9",
       "sri": "sha256-BumhQU3bSb2H/3QIQvExsv2yKnMvofNduhL7x80uX7k=",
       "bytes": 7361
     },
     {
-      "path": "assets/itil-incident-lifecycle.svg",
+      "path": "assets\\itil-incident-lifecycle.svg",
       "sha256": "bb793982e89eea000965e713859e5218731cbc9cd95c7b9b0b365138e64838fc",
       "sri": "sha256-u3k5guie6gAJZecThZ5SGHMcvJzZXHubCzZROOZIOPw=",
       "bytes": 3324
     },
     {
-      "path": "assets/logo-mark.svg",
+      "path": "assets\\logo-mark.svg",
       "sha256": "0bd4d361a97cb4e843b583125a5b50b2892f07e4a4a5a4384ec1ec60f76a7d49",
       "sri": "sha256-C9TTYal8tOhDtYMSWltQsokvB+SkpaQ4TsHsYPdqfUk=",
       "bytes": 612
     },
     {
-      "path": "assets/security-architecture.svg",
+      "path": "assets\\security-architecture.svg",
       "sha256": "934966e4006ceb6d419a3ef33f61e6e54dfac6c9066e55646dae45fecc892a2a",
       "sri": "sha256-k0lm5ABs621Bmj7zP2Hm5U36xskGblVkba5F/syJKio=",
       "bytes": 2705
@@ -142,16 +142,22 @@
       "bytes": 17565
     },
     {
+      "path": "llms.txt",
+      "sha256": "353d3d1a6d81bfd7a2f86c6e344576507d2db9b1b7280c8bf9ab81356adbfda4",
+      "sri": "sha256-NT09Gm2Bv9ei+GxuNEV2UH0tubG3KAyL+auBNWrb/aQ=",
+      "bytes": 3249
+    },
+    {
       "path": "nav.js",
       "sha256": "d4c2b74c2d42a0c748bfb92d2906c148aec7e49cd9792d7908b7bbe1b8c11da3",
       "sri": "sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=",
       "bytes": 2163
     },
     {
-      "path": "projects/index.html",
-      "sha256": "6cb075aeba1c6cdeb4349e79a127ad3548fad8e70ec31b07e6a52d7fc3222809",
-      "sri": "sha256-bLB1rrocbN60NJ55oSetNUj62OcOwxsH5qUtf8MiKAk=",
-      "bytes": 22531
+      "path": "projects\\index.html",
+      "sha256": "d1dd5bf63c045d2cbfa3632da8e4a0598fefbb3913cd6b2ab181d81eee7608bc",
+      "sri": "sha256-0d1b9jwEXSy/o2MtqOSgWY/vuzkTzWsqsYHYHu52CLw=",
+      "bytes": 23819
     },
     {
       "path": "robots.txt",
@@ -160,7 +166,7 @@
       "bytes": 74
     },
     {
-      "path": "runbooks/index.html",
+      "path": "runbooks\\index.html",
       "sha256": "ff3558318573cdd896d3bbd554debcb801590f9c6b762d9082b0d1c9c8f48ce1",
       "sri": "sha256-/zVYMYVzzdiW07vVVN68uAFZD5xrdi2QgrDRycj0jOE=",
       "bytes": 21308
@@ -178,7 +184,7 @@
       "bytes": 16828
     },
     {
-      "path": "vlogs/index.html",
+      "path": "vlogs\\index.html",
       "sha256": "1716a863f4b0bcc0278a88cc25c8520e0acf8c9e4f974957de8435eb5dcd7630",
       "sri": "sha256-FxaoY/SwvMAniojMJchSDgrPjJ5Pl0lX3oQ1613NdjA=",
       "bytes": 14040
