@@ -11,8 +11,9 @@
   <meta name="description" content="Open-source cryptography and AIOps toolkits, enterprise switch automation architectures, budgeting &amp; portfolio software engineering, and web migrations by Alain Rahal.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/projects/">
-  <link rel="stylesheet" href="../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css" integrity="sha256-75tJlR/kDko96DHOaZg68hsBRybU7jzmsuu92uJtGiw=" crossorigin="anonymous">
   <script type="module" src="../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
+  <script type="module" src="../filter.js" integrity="sha256-69j9l4ilVjj1azgAaHnYL6glX53xGF9yzWtmUHyXE+Y=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -101,6 +102,7 @@
           <li><a href="index.html" aria-current="page">Projects</a></li>
           <li><a href="../articles/index.html">Writing</a></li>
           <li><a href="../vlogs/index.html">Vlogs</a></li>
+          <li><a href="../runbooks/index.html">Runbooks</a></li>
           <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
@@ -120,8 +122,17 @@
     </section>
 
     <section class="section">
-      <div class="container timeline">
-        <article id="bitcoin-crypto-verifier" class="timeline-item">
+      <div class="container">
+        <div class="filter-bar" data-filter-group data-filter-target="project-list" role="region" aria-label="Filter projects by domain">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Domains</button>
+          <button class="filter-btn" type="button" data-filter="bitcoin" aria-pressed="false">Bitcoin &amp; Crypto</button>
+          <button class="filter-btn" type="button" data-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button class="filter-btn" type="button" data-filter="networking" aria-pressed="false">Networking &amp; Field</button>
+          <button class="filter-btn" type="button" data-filter="aiops" aria-pressed="false">AIOps &amp; Software</button>
+          <span class="filter-status" data-filter-status aria-live="polite">Showing 8 of 8 entries</span>
+        </div>
+        <div id="project-list" class="timeline">
+        <article id="bitcoin-crypto-verifier" class="timeline-item" data-domain="bitcoin cybersecurity">
           <span class="tag tag-bitcoin">Open Source · Cryptography &amp; Bitcoin</span>
           <h2>bitcoin-cryptography-verifier — Hashing, Bech32m, SPV Merkle &amp; secp256k1 Toolkit</h2>
           <p class="timeline-meta">Stack: Node.js (<code>node:crypto</code>) · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
@@ -131,7 +142,7 @@
           <p><a href="https://github.com/AlainRahal/bitcoin-cryptography-verifier" rel="me noopener noreferrer">Repository</a> · <a href="https://github.com/AlainRahal/bitcoin-cryptography-verifier/tree/main/src" rel="me noopener noreferrer">Source (src/)</a> · <a href="https://github.com/AlainRahal/bitcoin-cryptography-verifier/tree/main/test" rel="me noopener noreferrer">Tests (6 passing)</a> · <a href="https://github.com/AlainRahal/bitcoin-cryptography-verifier/actions" rel="me noopener noreferrer">CI Runs</a></p>
         </article>
 
-        <article id="network-security-audit" class="timeline-item">
+        <article id="network-security-audit" class="timeline-item" data-domain="cybersecurity networking">
           <span class="tag">Open Source · Cybersecurity &amp; Web Hardening</span>
           <h2>network-security-audit-engine — Header Scoring, ACL Conflict &amp; Entropy Leak Scanner</h2>
           <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
@@ -141,7 +152,7 @@
           <p><a href="https://github.com/AlainRahal/network-security-audit-engine" rel="me noopener noreferrer">Repository</a> · <a href="https://github.com/AlainRahal/network-security-audit-engine/tree/main/src" rel="me noopener noreferrer">Source (src/)</a> · <a href="https://github.com/AlainRahal/network-security-audit-engine/tree/main/test" rel="me noopener noreferrer">Tests (4 passing)</a> · <a href="https://github.com/AlainRahal/network-security-audit-engine/actions" rel="me noopener noreferrer">CI Runs</a></p>
         </article>
 
-        <article id="aiops-rca-toolkit" class="timeline-item">
+        <article id="aiops-rca-toolkit" class="timeline-item" data-domain="aiops networking">
           <span class="tag">Open Source · AIOps &amp; NetDevOps</span>
           <h2>aiops-network-rca-toolkit — Log Sanitizer, Switch Config Linter &amp; Cutover Validator</h2>
           <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
@@ -151,7 +162,7 @@
           <p><a href="https://github.com/AlainRahal/aiops-network-rca-toolkit" rel="me noopener noreferrer">Repository</a> · <a href="https://github.com/AlainRahal/aiops-network-rca-toolkit/tree/main/src" rel="me noopener noreferrer">Source (src/)</a> · <a href="https://github.com/AlainRahal/aiops-network-rca-toolkit/tree/main/test" rel="me noopener noreferrer">Tests (4 passing)</a> · <a href="https://github.com/AlainRahal/aiops-network-rca-toolkit/actions" rel="me noopener noreferrer">CI Runs</a></p>
         </article>
 
-        <article id="etf-risk-engine" class="timeline-item">
+        <article id="etf-risk-engine" class="timeline-item" data-domain="aiops">
           <span class="tag">Open Source · Quantitative Systems</span>
           <h2>etf-portfolio-risk-engine — Compounding, Sortino, Calmar, VaR &amp; Rebalancing Library</h2>
           <p class="timeline-meta">Stack: Node.js · Zero Dependencies · ES Modules · GitHub Actions CI · <code>ARCHITECTURE.md</code> &amp; <code>SECURITY.md</code></p>
@@ -161,7 +172,7 @@
           <p><a href="https://github.com/AlainRahal/etf-portfolio-risk-engine" rel="me noopener noreferrer">Repository</a> · <a href="https://github.com/AlainRahal/etf-portfolio-risk-engine/tree/main/src" rel="me noopener noreferrer">Source (src/)</a> · <a href="https://github.com/AlainRahal/etf-portfolio-risk-engine/tree/main/test" rel="me noopener noreferrer">Tests (3 passing)</a> · <a href="https://github.com/AlainRahal/etf-portfolio-risk-engine/actions" rel="me noopener noreferrer">CI Runs</a></p>
         </article>
 
-        <article id="network-automation" class="timeline-item">
+        <article id="network-automation" class="timeline-item" data-domain="networking">
           <span class="tag">Architecture · Network Verification</span>
           <h2>Deterministic L2/L3 Switch Pre-Flight &amp; Template Verification Concepts</h2>
           <p class="timeline-meta">Stack: Node.js · TypeScript · Deterministic Rule Validation · JSON/YAML Schemas</p>
@@ -170,7 +181,7 @@
           </p>
         </article>
 
-        <article id="financial-systems" class="timeline-item">
+        <article id="financial-systems" class="timeline-item" data-domain="aiops">
           <span class="tag">Architecture · Quantitative &amp; Budgeting Systems</span>
           <h2>Full-Stack Budgeting, Cash-Flow &amp; Portfolio Analytics Architectures</h2>
           <p class="timeline-meta">Stack: React 18 · TypeScript · Vite · Tailwind CSS · Node.js / Express · Python</p>
@@ -179,7 +190,7 @@
           </p>
         </article>
 
-        <article id="telemetry-crypto" class="timeline-item">
+        <article id="telemetry-crypto" class="timeline-item" data-domain="networking aiops">
           <span class="tag tag-bitcoin">Systems Telemetry · C# / .NET</span>
           <h2>High-Throughput WebSocket Telemetry &amp; Latency Monitoring Architectures</h2>
           <p class="timeline-meta">Stack: C# / .NET · Async WebSockets · Multi-Threaded Telemetry Pipelines</p>
@@ -188,7 +199,7 @@
           </p>
         </article>
 
-        <article id="web-migrations" class="timeline-item">
+        <article id="web-migrations" class="timeline-item" data-domain="aiops">
           <span class="tag">Web Apps &amp; Legacy Migrations</span>
           <h2>Full-Stack Web Applications, ETL Pipelines &amp; Database Migrations</h2>
           <p class="timeline-meta">Stack: TypeScript · Node.js · C# / .NET · PHP · Python · SQL Server / Oracle</p>
@@ -196,6 +207,7 @@
             Engineering modern full-stack web architectures, automated data extraction/cleansing/loading pipelines, legacy codebase restorations, and zero-downtime application migrations across TypeScript, Node.js, and enterprise relational stacks.
           </p>
         </article>
+      </div>
       </div>
     </section>
   </main>
