@@ -366,12 +366,12 @@
   }
 
   @supports not selector(:popover-open) {
-    .site-menu[popover]:not(.\:popover-open) {
+    .site-menu[popover]:not(.:popover-open) {
       display: none;
     }
   }
 
-  .site-menu[popover]:is(:popover-open, .\:popover-open) {
+  .site-menu[popover]:is(:popover-open, .:popover-open) {
     display: grid;
     gap: 0.25rem;
   }
@@ -703,9 +703,79 @@
     font-size: 0.825rem;
     color: var(--text-muted);
   }
+
+  /* Domain Filter Bar & ITIL Knowledge Base */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-block-end: var(--space-md);
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 40px;
+    padding-inline: 0.9rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .filter-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .filter-status {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: 0.825rem;
+    color: var(--text-muted);
+  }
+
+  .kb-dl {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-start: var(--space-xs);
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    font-size: 0.925rem;
+  }
+
+  .kb-dl dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .kb-dl dd {
+    margin-inline-start: 0;
+    margin-block-end: 0.35rem;
+    color: var(--text-secondary);
+  }
 }
 
 @layer utilities {
+  [hidden] {
+    display: none !important;
+  }
   .visually-hidden:where(:not(:focus-within, :active)) {
     position: absolute !important;
     clip-path: inset(50%) !important;
