@@ -11,8 +11,9 @@
   <meta name="description" content="Senior engineering vlogs, architecture briefings, and teleprompter journals by Alain Rahal across networking, cybersecurity, AIOps agents, cryptography, and 2026–2035 Future Maps.">
   <meta name="author" content="Alain Rahal">
   <link rel="canonical" href="https://alainrahal.github.io/vlogs/">
-  <link rel="stylesheet" href="../styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="../styles.css" integrity="sha256-75tJlR/kDko96DHOaZg68hsBRybU7jzmsuu92uJtGiw=" crossorigin="anonymous">
   <script type="module" src="../nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
+  <script type="module" src="../filter.js" integrity="sha256-69j9l4ilVjj1azgAaHnYL6glX53xGF9yzWtmUHyXE+Y=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,6 +52,7 @@
           <li><a href="../projects/index.html">Projects</a></li>
           <li><a href="../articles/index.html">Writing</a></li>
           <li><a href="index.html" aria-current="page">Vlogs</a></li>
+          <li><a href="../runbooks/index.html">Runbooks</a></li>
           <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
@@ -70,8 +72,17 @@
     </section>
 
     <section class="section">
-      <div class="container timeline">
-        <article class="timeline-item">
+      <div class="container">
+        <div class="filter-bar" data-filter-group data-filter-target="vlog-list" role="region" aria-label="Filter vlogs by domain">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All Domains</button>
+          <button class="filter-btn" type="button" data-filter="networking" aria-pressed="false">Networking &amp; Field</button>
+          <button class="filter-btn" type="button" data-filter="cybersecurity" aria-pressed="false">Cybersecurity</button>
+          <button class="filter-btn" type="button" data-filter="bitcoin" aria-pressed="false">Bitcoin &amp; Crypto</button>
+          <button class="filter-btn" type="button" data-filter="aiops" aria-pressed="false">AIOps &amp; Quant</button>
+          <span class="filter-status" data-filter-status aria-live="polite">Showing 8 of 8 entries</span>
+        </div>
+        <div id="vlog-list" class="timeline">
+        <article class="timeline-item" data-domain="networking cybersecurity">
           <span class="tag">Briefing 07 · L3 Control-Plane Engineering</span>
           <h2>L3 Control-Plane Hardening: OSPF/BGP Authentication, BFD Sub-Second Failover &amp; CoPP</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#aiops-rca-toolkit">aiops-network-rca-toolkit</a> · Companion Guide: <a href="../articles/l3-routing-control-plane-hardening-bfd-ospf-bgp/index.html">L3 Control-Plane Hardening</a></p>
@@ -80,7 +91,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="bitcoin cybersecurity">
           <span class="tag tag-bitcoin">Briefing 00 · Post-Quantum Bitcoin Research</span>
           <h2>Quantum Computing vs. Bitcoin: Why SHA-256, Hash Shields &amp; BIP-360 Keep Bitcoin Resilient</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#bitcoin-crypto-verifier">bitcoin-cryptography-verifier</a> · Companion Guide: <a href="../articles/quantum-threats-and-bitcoin-post-quantum-security/index.html">Quantum Threats &amp; Post-Quantum Proofs</a></p>
@@ -89,7 +100,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="bitcoin networking">
           <span class="tag tag-bitcoin">Briefing 01 · Bitcoin &amp; Cryptography</span>
           <h2>Don’t Trust, Verify — From Cisco Routing Tables to Bitcoin Full Nodes &amp; SPV Merkle Proofs</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#bitcoin-crypto-verifier">bitcoin-cryptography-verifier</a> · Companion Guide: <a href="../articles/cryptography-blockchain-bitcoin-fundamentals/index.html">Cryptography &amp; Consensus</a></p>
@@ -98,7 +109,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="cybersecurity">
           <span class="tag">Briefing 02 · Cybersecurity &amp; Web Hardening</span>
           <h2>Zero-Trust Web Systems: Strict CSP, SHA-256 SRI &amp; Eliminating Third-Party CDN Risk</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#network-security-audit">network-security-audit-engine</a> · Companion Guide: <a href="../articles/web-application-cryptographic-hardening-sri-csp/index.html">Web Cryptographic Hardening</a></p>
@@ -107,7 +118,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="aiops cybersecurity">
           <span class="tag">Briefing 03 · AIOps &amp; AI Threat Modeling</span>
           <h2>Why Pasting Switch Logs Into AI Chats Fails — And How Bounded Guardrails Cut MTTR by 20%</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#aiops-rca-toolkit">aiops-network-rca-toolkit</a> · Companion Guide: <a href="../articles/aiops-security-threat-modeling-guardrails/index.html">Threat Modeling Bounded Agents</a></p>
@@ -116,7 +127,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="networking cybersecurity">
           <span class="tag">Briefing 04 · Networking &amp; 802.1X</span>
           <h2>Zero-Trust Multi-Site Fabrics: 802.1X, DAI, BPDU Guard &amp; Out-of-Band Recovery</h2>
           <p class="timeline-meta">Companion Guide: <a href="../articles/zero-trust-network-architecture-8021x-oob/index.html">Zero-Trust Multi-Site Architecture</a></p>
@@ -125,7 +136,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="aiops">
           <span class="tag">Briefing 05 · Quantitative Systems</span>
           <h2>How ETF Compounding, Fee Drag, Sortino Ratio &amp; Threshold Rebalancing Work in Code</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#etf-risk-engine">etf-portfolio-risk-engine</a> · Companion Guide: <a href="../articles/how-etfs-and-portfolio-math-work/index.html">ETF Quantitative Math</a></p>
@@ -134,7 +145,7 @@
           </p>
         </article>
 
-        <article class="timeline-item">
+        <article class="timeline-item" data-domain="aiops networking bitcoin">
           <span class="tag">Briefing 06 · Future Maps (2026–2035)</span>
           <h2>Convergence Roadmap: Intent-Verified Fabrics, Bounded Agents &amp; Cryptographic Settlement</h2>
           <p class="timeline-meta">Companion Guide: <a href="../articles/future-maps-it-ai-blockchain-networking/index.html">Future Maps (2026–2035)</a></p>
@@ -142,6 +153,7 @@
             Mapping how autonomous digital-twin network validation, policy-as-code AI agents, and open cryptographic provenance unify over the next decade.
           </p>
         </article>
+      </div>
       </div>
     </section>
   </main>
