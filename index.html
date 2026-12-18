@@ -17,7 +17,7 @@
   <meta property="og:title" content="Alain Rahal — Network, AIOps &amp; Field Engineer | Full-Stack &amp; Bitcoin Developer">
   <meta property="og:description" content="Enterprise Cisco/Aruba infrastructure, AIOps automation, full-stack budgeting &amp; portfolio software architectures, web migrations, and cryptography &amp; Bitcoin education.">
   <meta property="og:url" content="https://alainrahal.github.io/">
-  <link rel="stylesheet" href="styles.css" integrity="sha256-0UqhLSr75sCteAMYNdkl7rG/5vfq1VmztDA2V0+5fSE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css" integrity="sha256-75tJlR/kDko96DHOaZg68hsBRybU7jzmsuu92uJtGiw=" crossorigin="anonymous">
   <script type="module" src="nav.js" integrity="sha256-1MK3TC1CoMdIv7ktKQbBSK7H5JzZeS15CLe74bjBHaM=" crossorigin="anonymous"></script>
   <script type="application/ld+json">
   {
@@ -111,6 +111,7 @@
           <li><a href="projects/index.html">Projects</a></li>
           <li><a href="articles/index.html">Writing</a></li>
           <li><a href="vlogs/index.html">Vlogs</a></li>
+          <li><a href="runbooks/index.html">Runbooks</a></li>
           <li><a href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a></li>
         </ul>
@@ -132,8 +133,8 @@
         <div class="button-row">
           <a class="btn btn-primary" href="projects/index.html">Open-Source Toolkits</a>
           <a class="btn" href="articles/index.html">12 Technical Guides</a>
+          <a class="btn" href="runbooks/index.html">ITIL Runbooks</a>
           <a class="btn" href="vlogs/index.html">Mentor Vlogs</a>
-          <a class="btn" href="about/index.html">About &amp; Credentials</a>
           <a class="btn" href="https://github.com/AlainRahal" rel="me noopener noreferrer">GitHub</a>
           <a class="btn" href="https://www.linkedin.com/in/alain-rahal-it/" rel="me noopener noreferrer">LinkedIn</a>
         </div>
@@ -174,32 +175,33 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>Four Core Pillars</h2>
+          <h2>Engineering &amp; ITIL Domain Directory</h2>
+          <p>Explore workstreams by discipline across infrastructure, security, Bitcoin, software, and ITIL operations</p>
         </div>
 
         <div class="card-grid">
           <article class="card">
             <span class="tag">Infrastructure</span>
-            <h3>Network &amp; Field Engineering</h3>
-            <p>End-to-end Cisco &amp; Aruba switch migrations, Access Points, IEEE 802.1Q VLANs, STP/RSTP, LACP EtherChannel, L3 Inter-VLAN routing, and high-pressure on-site cutovers across distributed enterprise environments.</p>
+            <h3><a class="card-link" href="articles/index.html">Network &amp; Field Engineering</a></h3>
+            <p>End-to-end Cisco &amp; Aruba switch migrations, Access Points, IEEE 802.1Q VLANs, STP/RSTP, LACP EtherChannel, OSPF/BGP/BFD, and high-availability cutovers.</p>
           </article>
 
           <article class="card">
-            <span class="tag">Automation</span>
-            <h3>AIOps &amp; Agentic AI</h3>
-            <p>Generative AI pipelines converting raw field logs to sanitized JSON/YAML, 10-point automated switch validation engines, AI Canvas &amp; 70-20-10 AI Action Plan frameworks, and EU AI Act governance.</p>
+            <span class="tag">ITIL v4 Service Ops</span>
+            <h3><a class="card-link" href="runbooks/index.html">Troubleshooting &amp; KEDB Runbooks</a></h3>
+            <p>ITIL Foundation Incident &amp; Problem records covering Windows/UEFI recovery, L1–L3 switch &amp; 802.1X drops, TLS/DNS errors, and hardware triage.</p>
           </article>
 
           <article class="card">
-            <span class="tag">Software</span>
-            <h3>Budgeting, Web Apps &amp; Migrations</h3>
-            <p>Full-stack TypeScript/React, Node.js, C#/.NET, Electron, and Python developer designing budgeting &amp; cash-flow engines, portfolio/ETF analytics architectures, and web/database migrations.</p>
+            <span class="tag">Automation &amp; Software</span>
+            <h3><a class="card-link" href="projects/index.html">AIOps, Web Migrations &amp; Quant</a></h3>
+            <p>Bounded AIOps telemetry sanitization, 10-point validation gates, full-stack TypeScript/Node/C#/Python apps, ETF risk engines, and zero-downtime migrations.</p>
           </article>
 
           <article class="card">
-            <span class="tag tag-bitcoin">Cryptography &amp; Bitcoin</span>
-            <h3>Cryptography, Blockchain &amp; Bitcoin</h3>
-            <p>Applied work on SHA-256, HASH160, Base58Check, secp256k1 signatures, Merkle tree verification, deterministic PSBT/multisig custody, and full-node consensus verification.</p>
+            <span class="tag tag-bitcoin">Cryptography &amp; Security</span>
+            <h3><a class="card-link" href="articles/quantum-threats-and-bitcoin-post-quantum-security/index.html">Bitcoin, Blockchain &amp; Cybersecurity</a></h3>
+            <p>SHA-256, HASH160, Base58Check, Bech32m, SPV Merkle proofs, post-quantum BIP-360 research, strict CSP/SRI hardening, and Shannon-entropy leak audits.</p>
           </article>
         </div>
       </div>
@@ -237,7 +239,7 @@
           <article class="card">
             <span class="tag">Open Source · Quantitative Math</span>
             <h3><a class="card-link" href="projects/index.html#etf-risk-engine">etf-portfolio-risk-engine — Sortino, Calmar, 95% VaR &amp; Rebalancing</a></h3>
-            <p>Educational quantitative engine modeling TER fee drag, real purchasing power, Sortino &amp; Calmar ratios, 95% VaR, max drawdown, and drift rebalancing.</p>
+            <p>Educational quantitative engine modeling TER expense-ratio drag, real purchasing power, Sortino &amp; Calmar ratios, 95% VaR, max drawdown, and drift rebalancing.</p>
             <footer class="card-footer">View toolkit <span class="visually-hidden">details for etf-portfolio-risk-engine</span></footer>
           </article>
         </div>
