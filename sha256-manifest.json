@@ -19,7 +19,7 @@
     "articles/enterprise-switch-migration-field-checklist/index.html": "db92597f395a7995353f4fa076c3252e70fd105d494f18bf60929ecf3a57b0a3",
     "articles/future-maps-it-ai-blockchain-networking/index.html": "f6963cf74d07a7d2430a8cc1ea3fc44ddce9b0f2b35f588e2516626388cd1364",
     "articles/how-etfs-and-portfolio-math-work/index.html": "42f96dc685a3d5399b0a84515662f91562a467493c0c66ceaa3f4093ceeafdcb",
-    "articles/index.html": "e3dba5817ccc9bab9597bbce1bb5eca5f4e1459949c6f124da076795236ad739",
+    "articles/index.html": "9a6e0a2a8a32f6ba9ca54e3a747a94a81f3d333ae4a3b18e4fb421e84ac6cbd5",
     "articles/l3-routing-control-plane-hardening-bfd-ospf-bgp/index.html": "e8c83b2ed18448cca95f63c416266fb9f9252f899c54b4da3611bdcf8d05b6db",
     "articles/quantum-threats-and-bitcoin-post-quantum-security/index.html": "ed212bbfdce32ff64a6734e180ca9859981accdaff62831bb3b5973e54f991ec",
     "articles/web-application-cryptographic-hardening-sri-csp/index.html": "712f45a42996bfbf377964ef8c5ba1f8222cdec2c58e7f1f8ad6820d8c58c176",
@@ -29,13 +29,13 @@
     "assets/logo-mark.svg": "0bd4d361a97cb4e843b583125a5b50b2892f07e4a4a5a4384ec1ec60f76a7d49",
     "assets/security-architecture.svg": "934966e4006ceb6d419a3ef33f61e6e54dfac6c9066e55646dae45fecc892a2a",
     "filter.js": "ebd8fd9788a55638f56b38006879d82fa8255f9df1185f72cd6b66507c9713e6",
-    "index.html": "3efc8f8d10d39bc58d49cc4c6286f54fe001fe98f08c41763c52e16b713cc82d",
+    "index.html": "26e1f19b565c948956149402129213f12b82d49b00fe67d638ccd38002076839",
     "nav.js": "d4c2b74c2d42a0c748bfb92d2906c148aec7e49cd9792d7908b7bbe1b8c11da3",
     "projects/index.html": "176252413fec996f0ee7d11ae9e027844cd752af50abd5cd1b43c14487134cdb",
     "robots.txt": "4a0a0214e9d1fb7fc5664507b0b4d6be46c3dd537c57dc22b2bf49d81cfbadb5",
     "runbooks/index.html": "e855787ade4a9cd9f57bc4c1e163a01e1fdd3bb887550748f29ca81970474ca8",
     "sitemap.xml": "0a155f35f6e06bf60983c229b7400c6184bad11987080af6374ac7c8f9937978",
     "styles.css": "ef9b49951fe40e4a3de831ce69983af21b014726d4ee3ce6b2ebbddae26d1a2c",
-    "vlogs/index.html": "452a1ba2fe8ddc022c8752be7b3701a99f4b92d7f37aa1ca87f8c31ddcb484b4"
+    "vlogs/index.html": "d56e11f83c260cd7761e2c366195355da80bf2f8a43c88284bf380723183880b"
   }
 }
