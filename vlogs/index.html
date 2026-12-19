@@ -80,9 +80,26 @@
           <button class="filter-btn" type="button" data-filter="bitcoin" aria-pressed="false">Bitcoin &amp; Crypto</button>
           <button class="filter-btn" type="button" data-filter="aiops" aria-pressed="false">AIOps &amp; Quant</button>
           <button class="filter-btn" type="button" data-filter="itil" aria-pressed="false">ITIL v4 &amp; Governance</button>
-          <span class="filter-status" data-filter-status aria-live="polite">Showing 10 of 10 entries</span>
+          <span class="filter-status" data-filter-status aria-live="polite">Showing 12 of 12 entries</span>
         </div>
         <div id="vlog-list" class="timeline">
+        <article class="timeline-item" data-domain="networking cybersecurity">
+          <span class="tag">Briefing 11 · L2 Config AST &amp; Safe Cutovers</span>
+          <h2>Hierarchical L2 Config ASTs: Catching Trunk Native-VLAN Drift &amp; LACP Mismatches Offline</h2>
+          <p class="timeline-meta">Companion Code: <a href="../projects/index.html#vlan-stp-topology-verifier">vlan-stp-topology-verifier</a> · Companion Guide: <a href="../articles/vlan-stp-bpdu-guard-and-lacp-ast-verification/index.html">Deterministic L2 Topology Verification</a></p>
+          <p>
+            Why flat regular expressions misclassify commented lines and shutdown ports—and how block-level AST parsing verifies BPDU Guard, trunk native/allowed VLAN parity, and LACP active negotiation offline with OOB rollback safeguards.
+          </p>
+        </article>
+
+        <article class="timeline-item" data-domain="cybersecurity aiops itil">
+          <span class="tag">Briefing 10 · SouL Mark III · OWASP LLM Top 10</span>
+          <h2>SouL Mark III: Hierarchical Payload Parsing &amp; ITIL v4 Change Enablement Gates</h2>
+          <p class="timeline-meta">Companion Code: <a href="../projects/index.html#soul-ops-assistant">soul-ops-assistant</a> · Companion Guide: <a href="../articles/owasp-llm-top10-and-nist-zero-trust-agent-pipelines/index.html">OWASP LLM Top 10 &amp; NIST SP 800-207</a></p>
+          <p>
+            Advancing bounded AIOps from Mark II to Mark III: local IPv4/IPv6/MAC/SNMP/PEM redaction (LLM02), comment-immune block AST routing (LLM01), and fail-closed Change Enablement readiness checks requiring OOB &amp; rollback proof (LLM06).
+          </p>
+        </article>
         <article class="timeline-item" data-domain="cybersecurity aiops itil">
           <span class="tag">Briefing 09 · SouL Series · NIST SP 800-207</span>
           <h2>SouL Mark II &amp; Cyber Defense AI: Zero-Trust Guardrails, Prompt Filtering &amp; Execution Gates</h2>
@@ -139,7 +156,7 @@
 
         <article class="timeline-item" data-domain="aiops cybersecurity">
           <span class="tag">Briefing 03 · AIOps &amp; AI Threat Modeling</span>
-          <h2>Why Pasting Switch Logs Into AI Chats Fails — And How Bounded Guardrails Cut MTTR by 20%</h2>
+          <h2>Why Pasting Switch Logs Into AI Chats Fails — And How Bounded Guardrails Protect Infrastructure</h2>
           <p class="timeline-meta">Companion Code: <a href="../projects/index.html#aiops-rca-toolkit">aiops-network-rca-toolkit</a> · Companion Guide: <a href="../articles/aiops-security-threat-modeling-guardrails/index.html">Threat Modeling Bounded Agents</a></p>
           <p>
             Walking through local IP/MAC/SNMP sanitization, Shannon-entropy secret scanning, deterministic JSON RCA schemas, and mandatory human-in-the-loop verification before production execution.
