@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-18T19:22:00Z",
+  "generatedAt": "2026-12-19T11:00:00Z",
   "algorithm": "SHA-256",
-  "fileCount": 31,
+  "fileCount": 35,
   "files": [
     {
       "path": ".nojekyll",
@@ -17,9 +17,9 @@
     },
     {
       "path": "about\\index.html",
-      "sha256": "10a4094aafb1987aef751193bc0a3f845da56f110bdac42eea88d600a50a0141",
-      "sri": "sha256-EKQJSq+xmHrvdRGTvAo/hF2lbxEL2sQu6ojWAKUKAUE=",
-      "bytes": 14251
+      "sha256": "168c04b0f9ec6fc581ea5480222b0afc3c217b0beeb9137b9e4b62d92b5ee426",
+      "sri": "sha256-FowEsPnsb8WB6lSAIisK/DwhewvuuRN7nkti2Ste5CY=",
+      "bytes": 14177
     },
     {
       "path": "articles\\aiops-log-synthesis-field-engineering\\index.html",
@@ -44,6 +44,12 @@
       "sha256": "ac72d67136cf429b78d96af37dc0d9cee868e8f196e12517171140ef9d760ff9",
       "sri": "sha256-rHLWcTbPQpt42WrzfcDZzuho6PGW4SUXFxFA7512D/k=",
       "bytes": 8709
+    },
+    {
+      "path": "articles\\deterministic-cashflow-ledger-and-runway-modeling\\index.html",
+      "sha256": "be79120392cb6163c3c7e3d107682818e967bf6b05cbda420c980bc57529bae3",
+      "sri": "sha256-vnkSA5LLYWPDx+PRB2goGOlnv2sFy9pCDJgLxXUpuuM=",
+      "bytes": 7957
     },
     {
       "path": "articles\\dhcp-dns-ntp-enterprise-core-services-triage\\index.html",
@@ -71,9 +77,15 @@
     },
     {
       "path": "articles\\index.html",
-      "sha256": "8432bdff1ac1e8baf745891a1266fcc97188005eff1e94b436eaacd2784cc1ec",
-      "sri": "sha256-hDK9/xrB6Lr3RYkaEmb8yXGIAF7/HpS0Nuqs0nhMwew=",
-      "bytes": 14841
+      "sha256": "f374ee141f8d47951df32dae57d48dd736fbf9b8d35c680d9266c9b1125637eb",
+      "sri": "sha256-83TuFB+NR5Ud8y2uV9SN1zb7+bjTXGgNkmbJsRJWN+s=",
+      "bytes": 17637
+    },
+    {
+      "path": "articles\\itil-v4-change-enablement-and-bitcoin-spv-audit-patterns\\index.html",
+      "sha256": "35634b64c68f1e09d5929388a60c08fd566dde9ca93716beb697c6f3cb9e4cbc",
+      "sri": "sha256-NWNLZMaPHgnVkpOIpgwI/VZt3pypNxa+tpfG88ueTLw=",
+      "bytes": 8319
     },
     {
       "path": "articles\\l3-routing-control-plane-hardening-bfd-ospf-bgp\\index.html",
@@ -82,10 +94,22 @@
       "bytes": 11069
     },
     {
+      "path": "articles\\owasp-llm-top10-and-nist-zero-trust-agent-pipelines\\index.html",
+      "sha256": "2539d359ae0ff76761eff21be256ad875a8a97a6e15d14c12d511f462db61d72",
+      "sri": "sha256-JTnTWa4P92dh7/Ib4lath1qKl6bhXRTBLVEfRi22HXI=",
+      "bytes": 8156
+    },
+    {
       "path": "articles\\quantum-threats-and-bitcoin-post-quantum-security\\index.html",
       "sha256": "ed212bbfdce32ff64a6734e180ca9859981accdaff62831bb3b5973e54f991ec",
       "sri": "sha256-7SErv9zjL/ZKZzThgMqYWZgazNr/YoMbs7WXPlT5kew=",
       "bytes": 10397
+    },
+    {
+      "path": "articles\\vlan-stp-bpdu-guard-and-lacp-ast-verification\\index.html",
+      "sha256": "8a128711eb9c87528f390bb895c36ba2a4dc95b111ca2d8fec0e72db37edf040",
+      "sri": "sha256-ihKHEeuch1KPOQu4lcNroqTclbERyi2P7A5y2zft8EA=",
+      "bytes": 8419
     },
     {
       "path": "articles\\web-application-cryptographic-hardening-sri-csp\\index.html",
@@ -113,8 +137,8 @@
     },
     {
       "path": "assets\\itil-incident-lifecycle.svg",
-      "sha256": "bb793982e89eea000965e713859e5218731cbc9cd95c7b9b0b365138e64838fc",
-      "sri": "sha256-u3k5guie6gAJZecThZ5SGHMcvJzZXHubCzZROOZIOPw=",
+      "sha256": "fed03c7595f2e07416bd860e3dd9acca1610ac26e6ed123e5ad066b7dd0e6cc2",
+      "sri": "sha256-/tA8dZXy4HQWvYYOPdmsyhYQrCbm7RI+WtBmt90ObMI=",
       "bytes": 3324
     },
     {
@@ -125,9 +149,9 @@
     },
     {
       "path": "assets\\security-architecture.svg",
-      "sha256": "934966e4006ceb6d419a3ef33f61e6e54dfac6c9066e55646dae45fecc892a2a",
-      "sri": "sha256-k0lm5ABs621Bmj7zP2Hm5U36xskGblVkba5F/syJKio=",
-      "bytes": 2705
+      "sha256": "9396ae895999af7574d232b83eee0dae3c256a4227b29ba6c5fc586efed79cbe",
+      "sri": "sha256-k5auiVmZr3V00jK4Pu4NrjwlakInspumxfxYbv7XnL4=",
+      "bytes": 2711
     },
     {
       "path": "filter.js",
@@ -137,15 +161,15 @@
     },
     {
       "path": "index.html",
-      "sha256": "cecea6c44dc58cd26dbfca4ecb178bc8ed3f09e0abf432b20d3698b5f5a9cd55",
-      "sri": "sha256-zs6mxE3FjNJtv8pOyxeLyO0/CeCr9DKyDTaYtfWpzVU=",
-      "bytes": 17565
+      "sha256": "409829a1cb049a5e436b184134ab1f9d1e52b71fd65247ffbad63c8966c88c37",
+      "sri": "sha256-QJgpocsEml5DaxhBNKsfnR5Stx/WUkf/utY8iWbIjDc=",
+      "bytes": 17590
     },
     {
       "path": "llms.txt",
-      "sha256": "353d3d1a6d81bfd7a2f86c6e344576507d2db9b1b7280c8bf9ab81356adbfda4",
-      "sri": "sha256-NT09Gm2Bv9ei+GxuNEV2UH0tubG3KAyL+auBNWrb/aQ=",
-      "bytes": 3249
+      "sha256": "d18bd1847f0e35cde0927c53bae9d5e32c6039d434879b58bea8ab03c13c3bbe",
+      "sri": "sha256-0YvRhH8ONc3gknxTuunV4yxgOdQ0h5tYvqirA8E8O74=",
+      "bytes": 3613
     },
     {
       "path": "nav.js",
@@ -155,9 +179,9 @@
     },
     {
       "path": "projects\\index.html",
-      "sha256": "d1dd5bf63c045d2cbfa3632da8e4a0598fefbb3913cd6b2ab181d81eee7608bc",
-      "sri": "sha256-0d1b9jwEXSy/o2MtqOSgWY/vuzkTzWsqsYHYHu52CLw=",
-      "bytes": 23819
+      "sha256": "619ad67a78ec4b4d513f1389b22c3d5729947c43d2c8915020b45d01dad0b6b8",
+      "sri": "sha256-YZrWenjsS01RPxOJsiw9VymUfEPSyJFQILRdAdrQtrg=",
+      "bytes": 25280
     },
     {
       "path": "robots.txt",
@@ -167,15 +191,15 @@
     },
     {
       "path": "runbooks\\index.html",
-      "sha256": "ff3558318573cdd896d3bbd554debcb801590f9c6b762d9082b0d1c9c8f48ce1",
-      "sri": "sha256-/zVYMYVzzdiW07vVVN68uAFZD5xrdi2QgrDRycj0jOE=",
-      "bytes": 21308
+      "sha256": "46cc42802f3a9bf783c0bab9d5243c8eeef4faf9fa6a7ae7f8ac6a18c7683c77",
+      "sri": "sha256-RsxCgC86m/eDwLq51SQ8ju70+vn6anrn+KxqGMdoPHc=",
+      "bytes": 27882
     },
     {
       "path": "sitemap.xml",
-      "sha256": "38b656d109c6a3b9376cc1248e81efc423b4d41bd1102a09c35b8fe3472829f9",
-      "sri": "sha256-OLZW0QnGo7k3bMEkjoHvxCO01BvRECoJw1uP40coKfk=",
-      "bytes": 2803
+      "sha256": "4c6d2813675da28752f1245a99b13f66da00b0eb22f016e0d103e7d112ba5bbc",
+      "sri": "sha256-TG0oE2ddoodS8SRambE/ZtoAsOsi8Bbg0QPn0RK6W7w=",
+      "bytes": 3428
     },
     {
       "path": "styles.css",
@@ -185,9 +209,9 @@
     },
     {
       "path": "vlogs\\index.html",
-      "sha256": "1716a863f4b0bcc0278a88cc25c8520e0acf8c9e4f974957de8435eb5dcd7630",
-      "sri": "sha256-FxaoY/SwvMAniojMJchSDgrPjJ5Pl0lX3oQ1613NdjA=",
-      "bytes": 14040
+      "sha256": "e08c10c7072fe0b850ee9e09406d1b8ab3f28477e3a7128ac040b48214168bef",
+      "sri": "sha256-4IwQxwcv4LhQ7p4JQG0birPyhHfjpxKKwEC0ghQWi+8=",
+      "bytes": 15738
     }
   ]
 }
