@@ -13,14 +13,14 @@
   <text x="64" y="92" fill="#34d399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">01 // NETWORK &amp; OOB</text>
   <text x="64" y="122" fill="#f0fdf4" font-family="system-ui, sans-serif" font-size="16" font-weight="700">802.1Q · STP · LACP</text>
   <text x="64" y="150" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Zero-Trust L2/L3 Cutovers</text>
-  <text x="64" y="176" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">99.9% Uptime Discipline</text>
+  <text x="64" y="176" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">High-Availability Discipline</text>
 
   <line x1="274" y1="130" x2="325" y2="130" stroke="#34d399" stroke-width="2.5"/>
   <rect x="325" y="54" width="230" height="152" rx="12" fill="#0e2419" stroke="#34d399" stroke-width="2"/>
   <text x="345" y="92" fill="#34d399" font-family="ui-monospace, monospace" font-size="14" font-weight="700">02 // AIOPS BOUNDARY</text>
   <text x="345" y="122" fill="#f0fdf4" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Sanitize → JSON RCA</text>
   <text x="345" y="150" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Bounded Agent Guardrails</text>
-  <text x="345" y="176" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">-20% MTTR Workflow</text>
+  <text x="345" y="176" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12">HITL Approval Gates</text>
 
   <line x1="555" y1="130" x2="606" y2="130" stroke="#34d399" stroke-width="2.5"/>
   <rect x="606" y="54" width="230" height="152" rx="12" fill="#0e2419" stroke="#34d399" stroke-width="2"/>
