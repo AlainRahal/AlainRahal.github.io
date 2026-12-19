@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T11:00:00Z",
+  "generatedAt": "2026-12-19T13:16:00Z",
   "algorithm": "SHA-256",
   "fileCount": 35,
   "files": [
@@ -89,9 +89,9 @@
     },
     {
       "path": "articles\\l3-routing-control-plane-hardening-bfd-ospf-bgp\\index.html",
-      "sha256": "e8c83b2ed18448cca95f63c416266fb9f9252f899c54b4da3611bdcf8d05b6db",
-      "sri": "sha256-6Mg7LtGESMypX2PEFiZvufklL4mcVLTaNhG9z40Ftts=",
-      "bytes": 11069
+      "sha256": "fee7f58e27233ab2a1dbc65a2eb0c645680ac6de994603f4b7e9931fc0e18d4c",
+      "sri": "sha256-/uf1jicjOrKh28ZaLrDGRWgKxt6ZRgP0t+mTH8DhjUw=",
+      "bytes": 11053
     },
     {
       "path": "articles\\owasp-llm-top10-and-nist-zero-trust-agent-pipelines\\index.html",
