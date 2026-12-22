@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:16:00Z",
+  "generatedAt": "2026-12-22T11:32:00Z",
   "algorithm": "SHA-256",
   "fileCount": 35,
   "files": [
@@ -161,9 +161,9 @@
     },
     {
       "path": "index.html",
-      "sha256": "409829a1cb049a5e436b184134ab1f9d1e52b71fd65247ffbad63c8966c88c37",
-      "sri": "sha256-QJgpocsEml5DaxhBNKsfnR5Stx/WUkf/utY8iWbIjDc=",
-      "bytes": 17590
+      "sha256": "21e612cbac3bce9874a3a987746cb1323e4734b5f3511fde0538fc7cb6de5226",
+      "sri": "sha256-IeYSy6w7zph0o6mHdGyxMj5HNLXzUR/eBTj8fLbeUiY=",
+      "bytes": 17499
     },
     {
       "path": "llms.txt",
